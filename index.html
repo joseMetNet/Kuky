@@ -244,6 +244,23 @@ section { scroll-margin-top: 120px; }
 .domi ul { margin: 0; padding-left: 20px; }
 .domi .cifra { font-weight: 800; font-size: 28px; }
 
+.fila .nom .reg { font-size: 12px; font-weight: 700; letter-spacing: .3px; color: var(--cafe); opacity: .75; margin-top: 2px; }
+.invima { background: var(--crema); padding: 64px 0; }
+.inv-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .inv-grid { grid-template-columns: 1fr; } }
+.invima h2 { font-size: clamp(30px, 4vw, 48px); }
+.invima .script { font-size: 30px; }
+.invima p { font-size: 17px; line-height: 1.6; margin: 14px 0 0; }
+.sellos { display: grid; gap: 14px; }
+.sello { display: flex; align-items: center; gap: 18px; background: #fff; border: 2px solid var(--cafe); border-radius: 24px; padding: 18px 22px; }
+.sello-ico { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--cafe); color: var(--amarillo); display: grid; place-items: center; }
+.sello-ico svg { width: 34px; height: 34px; }
+.sello small { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--suave); }
+.sello b { display: block; font-size: 20px; font-weight: 800; margin: 2px 0; }
+.sello .num { font-size: 22px; font-weight: 800; color: var(--naranja); letter-spacing: .5px; }
+.inv-nota { font-size: 13px !important; color: var(--suave); }
+.pie .regs { font-size: 13px; opacity: .85; }
+
 /* ===== Pie en una línea ===== */
 footer { background: var(--cafe); color: #fff; }
 .pie { max-width: 1320px; margin: 0 auto; padding: 32px 20px 110px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 36px; }
@@ -329,8 +346,8 @@ footer { background: var(--cafe); color: #fff; }
 <!-- ===== 2. Franja de avisos ===== -->
 <div class="franja" aria-label="Avisos">
   <div class="franja-pista">
-    <span>No somos pastelería</span><span>Somos tradición</span><span>Salsa rosada de la casa</span><span>Desde 1973</span><span>Hecho en Manizales</span><span>Domicilios desde $4.000</span><span>Sin pedido mínimo</span>
-    <span>No somos pastelería</span><span>Somos tradición</span><span>Salsa rosada de la casa</span><span>Desde 1973</span><span>Hecho en Manizales</span><span>Domicilios desde $4.000</span><span>Sin pedido mínimo</span>
+    <span>No somos pastelería</span><span>Somos tradición</span><span>Salsa rosada de la casa</span><span>Desde 1973</span><span>Hecho en Manizales</span><span>Registro sanitario INVIMA</span><span>Domicilios desde $4.000</span><span>Sin pedido mínimo</span>
+    <span>No somos pastelería</span><span>Somos tradición</span><span>Salsa rosada de la casa</span><span>Desde 1973</span><span>Hecho en Manizales</span><span>Registro sanitario INVIMA</span><span>Domicilios desde $4.000</span><span>Sin pedido mínimo</span>
   </div>
 </div>
 
@@ -450,6 +467,22 @@ footer { background: var(--cafe); color: #fff; }
   </div>
 </section>
 
+<!-- ===== 7a. Registro sanitario INVIMA ===== -->
+<section class="invima" id="invima" aria-label="Registro sanitario INVIMA">
+  <div class="wrap inv-grid">
+    <div>
+      <span class="script">calidad que se puede comprobar</span>
+      <h2>Congelados con registro sanitario INVIMA</h2>
+      <p>Nuestros pasteles con pollo y nuestras albóndigas de res se fabrican en la <b>Planta Somos Kuky</b>, con <b>registro sanitario de riesgo alto</b> otorgado por el INVIMA. Es la misma receta de siempre, ahora con el respaldo de la autoridad sanitaria de Colombia para que la lleves tranquilo a tu casa.</p>
+      <p class="inv-nota">Registros otorgados el 4 de diciembre de 2026, vigentes por cinco años. Fabricación propia en Manizales.</p>
+    </div>
+    <div class="sellos">
+      <div class="sello"><span class="sello-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><small>Registro sanitario INVIMA</small><b>Pasteles con pollo</b><span class="num">RSA-8020-2026</span></div></div>
+      <div class="sello"><span class="sello-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><small>Registro sanitario INVIMA</small><b>Albóndiga de res</b><span class="num">RSA-8018-2026</span></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 5a. Pinchos (video) ===== -->
 <section class="pinchos" aria-label="Pinchos Kuky con salsa rosada">
   <div class="wrap pin-grid">
@@ -549,7 +582,7 @@ footer { background: var(--cafe); color: #fff; }
     <div class="col"><b>Kuky de la 23</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales">Carrera 23 # 28-39, Manizales</a></div>
     <div class="col"><b>Kuky del Pasaje</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales">Calle 20A # 21-15, Manizales</a></div>
     <div class="col"><b>Contacto</b><a href="https://wa.me/573147867851">WhatsApp 314 786 7851</a><a href="mailto:info@somoskuky.com">info@somoskuky.com</a><a href="https://www.instagram.com/somoskuky/">Instagram @somoskuky</a></div>
-    <div class="col legal"><span class="firma">Somos Kuky</span><span>Política de tratamiento de datos</span></div>
+    <div class="col legal"><span class="firma">Somos Kuky</span><span>Política de tratamiento de datos</span><span class="regs">Reg. San. INVIMA: pasteles con pollo RSA-8020-2026 · albóndiga de res RSA-8018-2026</span></div>
   </div>
 </footer>
 
@@ -656,11 +689,11 @@ footer { background: var(--cafe); color: #fff; }
 
   // ---------- Arma tu caja ----------
   // Precios de congelados tomados de la tienda en línea (por confirmar con Kuky tras el ajuste del 30 de noviembre)
-  var P = { pastel: { n: 'Pastel congelado', c: 'pasteles', p: 5000, img: 'pastel' }, albondiga: { n: 'Albóndiga congelada', c: 'albóndigas', p: 6000, img: 'albondiga' }, tamal: { n: 'Tamal congelado', c: 'tamales', p: 14500, img: 'tamal' } };
+  var P = { pastel: { n: 'Pastel congelado', c: 'pasteles', p: 5000, img: 'pastel', reg: 'RSA-8020-2026' }, albondiga: { n: 'Albóndiga congelada', c: 'albóndigas', p: 6000, img: 'albondiga', reg: 'RSA-8018-2026' }, tamal: { n: 'Tamal congelado', c: 'tamales', p: 14500, img: 'tamal' } };
   var K = ['pastel', 'albondiga', 'tamal'];
   var q = { pastel: 6, albondiga: 4, tamal: 2 };
   $('filas').innerHTML = K.map(function (k) {
-    return '<div class="fila"><img src="assets/img/' + P[k].img + '.jpg" alt=""><span class="nom"><b>' + P[k].n + '</b><span>' + money(P[k].p) + ' c/u</span></span>' +
+    return '<div class="fila"><img src="assets/img/' + P[k].img + '.jpg" alt=""><span class="nom"><b>' + P[k].n + '</b><span>' + money(P[k].p) + ' c/u</span>' + (P[k].reg ? '<small class="reg">Reg. San. INVIMA ' + P[k].reg + '</small>' : '') + '</span>' +
       '<span class="ctrl"><button type="button" class="menos" data-k="' + k + '" data-d="-1" aria-label="Quitar ' + P[k].n + '">−</button><output id="q-' + k + '">0</output>' +
       '<button type="button" class="mas" data-k="' + k + '" data-d="1" aria-label="Agregar ' + P[k].n + '">+</button></span></div>';
   }).join('');
