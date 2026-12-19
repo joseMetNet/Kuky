@@ -141,7 +141,9 @@ section { scroll-margin-top: 120px; }
 @media (max-width: 860px) { .sal-grid { grid-template-columns: 1fr; gap: 28px; } .salsita { padding: 60px 0; } }
 .sal-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 30px; background: #F6EB16; box-shadow: 0 24px 50px rgba(62,42,20,.22); }
 .salsita h2 { font-size: clamp(32px, 4.4vw, 54px); margin-top: 10px; }
-.salsita h2 em { font-style: normal; color: #D9607A; }
+.salsita h2 em { font-style: normal; color: var(--naranja); }
+.salsita .rosa { color: #D9607A; font-weight: 700; }
+.salsita p b { font-weight: 800; }
 .salsita p { font-size: 18px; line-height: 1.6; margin: 16px 0 0; }
 .salsita .script { font-size: 32px; display: block; margin-top: 18px; }
 .salsita .acciones-sal { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -439,15 +441,15 @@ footer { background: var(--cafe); color: #fff; }
 </section>
 
 <!-- ===== 7b. Salsita rosada (video) ===== -->
-<section class="salsita" aria-label="Pasteles con salsa rosada de la casa">
+<section class="salsita" aria-label="Pasteles Kuky crocantes">
   <div class="wrap sal-grid">
     <video class="sal-video" src="assets/video/pasteles.mp4" poster="assets/video/pasteles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pasteles Kuky recién horneados, dorados y humeantes"></video>
     <div>
-      <span class="etq">Salsa rosada de la casa</span>
-      <h2>Ábrelo, échale <em>salsita rosada</em> y déjate llevar</h2>
-      <p>Partes el hojaldre todavía caliente, sale el vapor y aparece el relleno generoso de siempre. Encima, un chorrito de nuestra salsa rosada: cremosa, suave y con ese toque que nadie ha logrado copiar.</p>
-      <p>Es un sabor que Manizales guarda en el paladar desde hace más de cinco décadas. El de las onces en familia, el de la salida del colegio, el que pasa de padres a hijos y que, con cada mordisco, se siente igual que la primera vez.</p>
-      <span class="script">Un antojo que se hereda</span>
+      <span class="etq">Pasteles Kuky</span>
+      <h2>Crujientes por fuera, <em>irresistibles</em> por dentro</h2>
+      <p>Escúchalo: ese <b>crac</b> del hojaldre dorado cuando lo muerdes. Capa sobre capa, crocante hasta la última migaja, y adentro un relleno jugoso y calientico que se derrite en la boca.</p>
+      <p>Uno nunca se come solo uno. Con un toque de nuestra <span class="rosa">salsa rosada</span> es imposible parar, y por eso Manizales los pide desde 1973: en las onces, a la salida del colegio o cuando llega visita.</p>
+      <span class="script">Un antojo que no se puede resistir</span>
       <div class="acciones-sal">
         <button class="btn btn-naranja" data-pedir>Quiero mis pasteles</button>
         <a class="btn btn-borde" href="https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20pedir%20pasteles%20con%20salsa%20rosada." target="_blank" rel="noopener">Pedir por WhatsApp</a>
