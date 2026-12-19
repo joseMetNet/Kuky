@@ -24,6 +24,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
 body { margin: 0; font-family: 'Montserrat', system-ui, sans-serif; font-weight: 300; color: var(--cafe); background: var(--crema); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
@@ -54,7 +55,7 @@ section { scroll-margin-top: 120px; }
 .pill i { width: 9px; height: 9px; border-radius: 50%; background: #34C759; box-shadow: 0 0 0 3px rgba(52,199,89,.25); }
 .pill.cerrada i { background: #FF6B5B; box-shadow: 0 0 0 3px rgba(255,107,91,.25); }
 @media (max-width: 900px) { .nav ul { display: none; } }
-@media (max-width: 560px) { .estados { flex-wrap: nowrap; } .nav .btn { min-height: 44px; padding: 0 16px; font-size: 14px; } .nav .logo img { height: 42px; } .pill { font-size: 11px; padding: 5px 9px; gap: 6px; } .estados { gap: 6px; } }
+@media (max-width: 560px) { .estados { flex-wrap: nowrap; } .nav .btn { min-height: 44px; padding: 0 16px; font-size: 14px; } .nav .logo img { height: 40px; } .cabecera { top: 8px; width: calc(100% - 16px); } .pill { font-size: 11px; padding: 5px 9px; gap: 6px; } .estados { gap: 6px; } }
 
 /* ===== Hero: Momentos Kuky ===== */
 .momentos { position: relative; padding: 168px 0 56px; transition: background .5s ease, color .5s ease; overflow: hidden; }
@@ -217,7 +218,9 @@ section { scroll-margin-top: 120px; }
   .hv-prod b { margin-top: 0; font-size: 15px; }
   .hv-prod .precio, .hv-prod small { margin-top: 0; }
   .hv-btn { bottom: 104px; width: max-content; }
-  .textos { top: 11vh; }
+  .textos { top: 13vh; }
+  .hv-video { inset: auto 0; top: 36%; height: 40%; }
+  .hv-velo { background: linear-gradient(180deg, #1E140A 0%, #1E140A 34%, rgba(30,20,10,0) 42%, rgba(30,20,10,0) 70%, #1E140A 78%, #1E140A 100%); }
 }
 
 /* ===== Preparación ===== */
@@ -300,12 +303,10 @@ footer { background: var(--cafe); color: #fff; }
 .wa-flotante:hover .circulo { transform: scale(1.06); }
 .wa-flotante svg { width: 34px; height: 34px; }
 @keyframes latido { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
-@media (max-width: 760px) { .wa-flotante { display: none; } }
+@media (max-width: 760px) { .wa-flotante { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } .wa-flotante .burbuja { display: none; } .wa-flotante .circulo { width: 54px; height: 54px; } .wa-flotante svg { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .wa-flotante .circulo::before { animation: none; } }
 @media (max-width: 760px) {
-  .fijo-movil { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; }
-  .fijo-movil .btn { width: 100%; }
-  .pie { padding-bottom: 100px; }
+  .pie { padding-bottom: 90px; }
   .escena { --cy: 60%; }
   .platos { bottom: 120px; gap: 12px; }
   .plato { width: 28vw; }
@@ -532,7 +533,7 @@ footer { background: var(--cafe); color: #fff; }
   <span class="circulo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.6 1.9 6.6L3 29l7-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
 </a>
 
-<div class="fijo-movil"><button class="btn btn-naranja" data-pedir>Pide en línea</button></div>
+
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t">
   <div class="cajita">
@@ -580,7 +581,8 @@ footer { background: var(--cafe); color: #fff; }
       var corto = abierto ? 'Abierta hasta ' + hhmm(r[1]) : 'Cerrada · ' + proximaApertura(k, t);
       var pill = document.querySelector('[data-pill="' + k + '"]');
       pill.classList.toggle('cerrada', !abierto);
-      pill.querySelector('span').textContent = (innerWidth < 560 ? (k === '23' ? 'La 23' : 'El Pasaje') : H[k].nom) + ' · ' + corto.replace('Abierta hasta ', innerWidth < 560 ? 'hasta ' : 'Abierta hasta ');
+      var movil = innerWidth < 560;
+      pill.querySelector('span').textContent = movil ? (k === '23' ? 'La 23' : 'El Pasaje') + ' · ' + (abierto ? 'hasta ' + hhmm(r[1]) : 'Cerrada') : H[k].nom + ' · ' + corto;
       document.querySelectorAll('[data-sede="' + k + '"]').forEach(function (el) { el.textContent = abierto ? 'Abierta ahora · hasta las ' + hhmm(r[1]) : 'Cerrada ahora · ' + proximaApertura(k, t); el.classList.toggle('cerrado', !abierto); });
       document.querySelectorAll('[data-sede-txt="' + k + '"]').forEach(function (el) { el.textContent = (k === '23' ? 'Carrera 23 # 28-39' : 'Calle 20A # 21-15') + ' · ' + (abierto ? 'Abierta ahora' : 'Cerrada ahora'); });
     });
@@ -688,7 +690,8 @@ footer { background: var(--cafe); color: #fff; }
     var v = seg(p, .06, .66);
     if (listo && hv.duration && !reduce) { var t = +(v * (hv.duration - .05)).toFixed(2); if (t !== ultimo) { ultimo = t; try { hv.currentTime = t; } catch (e) {} } }
     var s3 = ease(seg(p, .68, .86));
-    hv.style.transform = 'scale(' + (1.14 - v * .14 + s3 * .04).toFixed(3) + ') translateY(' + ((1 - v) * 3 - s3 * 2).toFixed(2) + '%)';
+    var zm = innerWidth < 760 ? .04 : .14;
+    hv.style.transform = 'scale(' + (1 + zm - v * zm + s3 * .03).toFixed(3) + ') translateY(' + ((1 - v) * 3 - s3 * 2).toFixed(2) + '%)';
     hv.style.filter = 'blur(' + (s3 * 6).toFixed(1) + 'px) brightness(' + (1 - s3 * .45).toFixed(2) + ')';
     velo.style.opacity = (1 - s3 * .3).toFixed(2);
     prods.forEach(function (el, i) { var k = ease(seg(p, .70 + i * .05, .82 + i * .05)); el.style.opacity = k; el.style.transform = 'translateY(' + ((1 - k) * 40).toFixed(2) + 'vh)'; });
