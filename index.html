@@ -136,10 +136,11 @@ section { scroll-margin-top: 120px; }
 .pinchos .acciones-sal { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 /* ===== Salsita rosada ===== */
-.salsita { background: var(--crema); color: var(--cafe); padding: 80px 0; }
+.salsita { background: var(--crema); color: var(--cafe); padding: 56px 0; }
 .sal-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 @media (max-width: 860px) { .sal-grid { grid-template-columns: 1fr; gap: 28px; } .salsita { padding: 60px 0; } }
 .sal-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 30px; background: #F6EB16; box-shadow: 0 24px 50px rgba(62,42,20,.22); }
+@media (min-width: 861px) { .sal-grid { align-items: stretch; } .sal-video { height: 100%; min-height: 440px; aspect-ratio: auto; } }
 .salsita h2 { font-size: clamp(32px, 4.4vw, 54px); margin-top: 10px; }
 .salsita h2 em { font-style: normal; color: var(--naranja); }
 .salsita .rosa { color: #D9607A; font-weight: 700; }
