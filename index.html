@@ -65,6 +65,7 @@ section { scroll-margin-top: 120px; }
 @media (max-width: 900px) { .mom-grid { grid-template-columns: 1fr; gap: 24px; } .momentos { padding-top: 150px; } }
 .saludo { display: flex; flex-direction: column; gap: 12px; }
 .saludo .script { font-size: 34px; line-height: 1; }
+.script .inv { display: inline-block; font-style: normal; transform: rotate(180deg); margin-right: 2px; }
 .saludo h1 { font-size: clamp(38px, 5.2vw, 66px); }
 .saludo p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 480px; }
 .reloj { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: var(--card, #fff); color: var(--cafe); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; }
@@ -359,7 +360,7 @@ footer { background: var(--cafe); color: #fff; }
 <section class="momentos" id="inicio">
   <div class="wrap mom-grid">
     <div class="saludo">
-      <span class="script" id="saludo">¡Hola!</span>
+      <span class="script" id="saludo"><i class="inv">!</i>Hola!</span>
       <h1>¿Qué se te antoja <span class="resaltado" id="momento-txt">ahora</span>?</h1>
       <p>Te recomendamos según la hora del día. Toca cada momento para ver qué pedir.</p>
       <div class="tabs-mom" id="tabs-mom" role="group" aria-label="Momentos del día"></div>
@@ -619,7 +620,8 @@ footer { background: var(--cafe); color: #fff; }
       document.querySelectorAll('[data-sede-txt="' + k + '"]').forEach(function (el) { el.textContent = (k === '23' ? 'Carrera 23 # 28-39' : 'Calle 20A # 21-15') + ' · ' + (abierto ? 'Abierta ahora' : 'Cerrada ahora'); });
     });
     var h = Math.floor(t.min / 60);
-    $('saludo').textContent = h < 12 ? '¡Buenos días!' : h < 18 ? '¡Buenas tardes!' : '¡Buenas noches!';
+    $('saludo').innerHTML = '<i class="inv">!</i>' + (h < 12 ? 'Buenos días!' : h < 18 ? 'Buenas tardes!' : 'Buenas noches!');
+    $('saludo').setAttribute('aria-label', h < 12 ? '¡Buenos días!' : h < 18 ? '¡Buenas tardes!' : '¡Buenas noches!');
   }
 
   // ---------- Momentos Kuky ----------
