@@ -186,6 +186,7 @@ section { scroll-margin-top: 120px; }
 .mas-badge { position: absolute; right: 16px; bottom: -18px; background: var(--cafe); color: var(--amarillo); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; }
 .resumen { width: min(100%, 520px); background: var(--cafe); color: #fff; border-radius: 24px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .resumen small { display: block; font-size: 14px; color: #E9DFC9; }
+.resumen .sin-domi { font-size: 12px; color: #D9CDB4; margin-top: 2px; }
 .resumen strong { display: block; font-size: 32px; font-weight: 800; color: var(--amarillo); }
 @keyframes flotar { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
 
@@ -200,9 +201,10 @@ section { scroll-margin-top: 120px; }
 .texto .etq { color: var(--amarillo); display: block; margin-bottom: 10px; }
 .texto h2 { font-size: clamp(32px, 5.6vw, 64px); color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
 .texto p { font-size: clamp(16px, 1.6vw, 19px); max-width: 580px; margin: 12px auto 0; line-height: 1.5; color: #FFF8DF; }
-.hv-prods { position: absolute; left: 50%; top: 52%; width: min(1060px, 94vw); transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); z-index: 6; pointer-events: none; }
+.hv-prods { position: absolute; left: 50%; bottom: calc(8vh + 72px); width: min(1000px, 94vw); transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); z-index: 6; pointer-events: none; }
 .hv-prod { background: #fff; color: var(--cafe); border-radius: 24px; padding: 14px 14px 18px; text-align: center; opacity: 0; transform: translateY(40vh); box-shadow: 0 24px 40px rgba(0,0,0,.35); }
-.hv-prod img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; display: block; }
+.hv-prod img { width: 100%; height: clamp(90px, 24vh, 230px); object-fit: cover; border-radius: 16px; display: block; }
+.texto[data-paso="3"] p { display: none; }
 .hv-prod b { display: block; font-size: clamp(15px, 1.6vw, 21px); font-weight: 800; text-transform: uppercase; margin-top: 12px; }
 .hv-prod .precio { display: block; font-size: clamp(18px, 2vw, 26px); font-weight: 800; color: var(--naranja); margin-top: 4px; }
 .hv-prod small { display: block; font-size: 12px; font-weight: 700; color: var(--suave); margin-top: 4px; min-height: 15px; }
@@ -212,9 +214,9 @@ section { scroll-margin-top: 120px; }
 .puntos i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.35); transition: .3s; }
 .puntos i.on { background: var(--naranja); transform: scale(1.35); }
 @media (max-width: 760px) {
-  .hv-prods { grid-template-columns: 1fr; width: min(340px, 86vw); top: 56%; gap: 8px; }
+  .hv-prods { grid-template-columns: 1fr; width: min(340px, 86vw); top: 56%; bottom: auto; transform: translate(-50%, -50%); gap: 8px; }
   .hv-prod { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 4px 12px; text-align: left; padding: 10px; border-radius: 18px; }
-  .hv-prod img { grid-row: span 3; aspect-ratio: 1/1; border-radius: 12px; }
+  .hv-prod img { grid-row: span 3; height: auto; aspect-ratio: 1/1; border-radius: 12px; }
   .hv-prod b { margin-top: 0; font-size: 15px; }
   .hv-prod .precio, .hv-prod small { margin-top: 0; }
   .hv-btn { bottom: 104px; width: max-content; }
@@ -271,6 +273,21 @@ section { scroll-margin-top: 120px; }
 .pie .col.invima-pie { flex-direction: row; align-items: center; justify-content: center; gap: 16px; flex-basis: 100%; border-top: 1px solid rgba(255,255,255,.15); padding-top: 22px; }
 .pie .col.invima-pie img { height: 76px; width: 76px; background: #fff; border-radius: 50%; padding: 3px; object-fit: contain; }
 .pie .col.invima-pie div { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+
+.resenas { background: #fff; padding: 64px 0; }
+.res-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .res-grid { grid-template-columns: 1fr; gap: 24px; } .resenas { padding: 52px 0; } }
+.resenas h2 { font-size: clamp(30px, 4vw, 48px); }
+.resenas .script { font-size: 30px; }
+.resenas p { font-size: 17px; line-height: 1.6; margin: 14px 0 0; max-width: 520px; }
+.estrellas { display: flex; gap: 6px; margin-top: 18px; color: #F5B301; }
+.estrellas svg { width: 34px; height: 34px; }
+.res-sedes { display: grid; gap: 14px; }
+.res-card { display: flex; flex-direction: column; gap: 4px; background: var(--crema); border: 2px solid var(--cafe); border-radius: 24px; padding: 20px 24px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.res-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(62,42,20,.15); }
+.res-card b { font-size: 22px; font-weight: 800; }
+.res-card span { font-size: 15px; color: var(--suave); }
+.res-card em { font-style: normal; font-weight: 800; color: var(--naranja); margin-top: 6px; }
 
 /* ===== Pie en una línea ===== */
 footer { background: var(--cafe); color: #fff; }
@@ -342,7 +359,6 @@ footer { background: var(--cafe); color: #fff; }
 <section class="momentos" id="inicio">
   <div class="wrap mom-grid">
     <div class="saludo">
-      <span class="reloj" id="reloj">Hoy en Manizales</span>
       <span class="script" id="saludo">¡Hola!</span>
       <h1>¿Qué se te antoja <span class="resaltado" id="momento-txt">ahora</span>?</h1>
       <p>Te recomendamos según la hora del día. Toca cada momento para ver qué pedir.</p>
@@ -386,7 +402,7 @@ footer { background: var(--cafe); color: #fff; }
         <span class="mas-badge" id="mas-badge" hidden></span>
       </div>
       <div class="resumen">
-        <div><small id="resumen-txt">Tu caja está vacía</small><strong id="resumen-total">$0</strong></div>
+        <div><small id="resumen-txt">Tu caja está vacía</small><strong id="resumen-total">$0</strong><small class="sin-domi">Este valor no incluye el domicilio.</small></div>
         <a class="btn btn-naranja" id="pedir-caja" href="https://wa.me/573147867851" target="_blank" rel="noopener">Pedir mi caja por WhatsApp</a>
       </div>
     </div>
@@ -418,7 +434,7 @@ footer { background: var(--cafe); color: #fff; }
     <div class="prep-grid">
       <div class="prep-c"><h3>Pastel y albóndiga · freidora o sartén</h3><p>Directo del congelador al aceite, a fuego medio (<b>150 a 180 °C</b>), de <b>10 a 15 minutos</b>, hasta que estén dorados.</p></div>
       <div class="prep-c"><h3>Pastel y albóndiga · horno o freidora de aire</h3><p>Directo del congelador, a <b>200 °C</b> durante unos <b>30 minutos</b>, hasta que estén dorados y calientes por dentro.</p></div>
-      <div class="prep-c"><h3>Tamal</h3><p>Sumérgelo congelado en <b>agua caliente</b> durante unos <b>30 minutos</b>.</p></div>
+      <div class="prep-c"><h3>Tamal</h3><p>Sin sacarlo de su <b>bolsa al vacío</b>, sumérgelo congelado en <b>agua caliente</b> durante unos <b>30 minutos</b>.</p></div>
     </div>
     <p class="nota-prep">Antes de servir, confirma que estén calientes por dentro. Si el aceite está muy caliente, se doran por fuera y quedan fríos en el centro.</p>
   </div>
@@ -452,7 +468,7 @@ footer { background: var(--cafe); color: #fff; }
       <span class="etq">Pasteles Kuky</span>
       <h2>Crujientes por fuera, <em>irresistibles</em> por dentro</h2>
       <p>Escúchalo: ese <b>crac</b> del hojaldre dorado cuando lo muerdes. Capa sobre capa, crocante hasta la última migaja, y adentro un relleno jugoso y calientico que se derrite en la boca.</p>
-      <p>Uno nunca se come solo uno. Con un toque de nuestra <span class="rosa">salsa rosada</span> es imposible parar, y por eso Manizales los pide desde 1973: en las onces, a la salida del colegio o cuando llega visita.</p>
+      <p>Uno nunca es suficiente. Con un toque de nuestra <span class="rosa">salsa rosada</span> es imposible parar, y por eso Manizales los pide desde 1973: en las onces, a la salida del colegio o cuando llega visita.</p>
       <span class="script">Un antojo que no se puede resistir</span>
       <div class="acciones-sal">
         <button class="btn btn-naranja" data-pedir>Quiero mis pasteles</button>
@@ -513,6 +529,22 @@ footer { background: var(--cafe); color: #fff; }
         <ul><li>WhatsApp 314 786 7851</li><li>Rappi</li><li>Tienda en línea de cada sede</li></ul>
         <a class="btn btn-wa" style="align-self:flex-start" href="https://wa.me/573147867851" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. Reseñas ===== -->
+<section class="resenas" id="resenas" aria-label="Califica a Kuky">
+  <div class="wrap res-grid">
+    <div>
+      <span class="script">tu opinión nos alimenta</span>
+      <h2>¿Ya probaste Kuky? Cuéntale a Manizales</h2>
+      <p>Si te gustó tu pastel, tu albóndiga o nuestra salsa rosada, déjanos tu calificación en Google. Nos ayuda a que más gente descubra el sabor de siempre.</p>
+      <div class="estrellas" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+    </div>
+    <div class="res-sedes">
+      <a class="res-card" href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales" target="_blank" rel="noopener"><b>Kuky de la 23</b><span>Carrera 23 # 28-39</span><em>Calificar en Google →</em></a>
+      <a class="res-card" href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales" target="_blank" rel="noopener"><b>Kuky del Pasaje</b><span>Calle 20A # 21-15</span><em>Calificar en Google →</em></a>
     </div>
   </div>
 </section>
@@ -587,7 +619,6 @@ footer { background: var(--cafe); color: #fff; }
       document.querySelectorAll('[data-sede-txt="' + k + '"]').forEach(function (el) { el.textContent = (k === '23' ? 'Carrera 23 # 28-39' : 'Calle 20A # 21-15') + ' · ' + (abierto ? 'Abierta ahora' : 'Cerrada ahora'); });
     });
     var h = Math.floor(t.min / 60);
-    $('reloj').innerHTML = 'Hoy en Manizales son las <b>' + hhmm(t.min) + '</b>';
     $('saludo').textContent = h < 12 ? '¡Buenos días!' : h < 18 ? '¡Buenas tardes!' : '¡Buenas noches!';
   }
 
