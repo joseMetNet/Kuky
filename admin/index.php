@@ -62,6 +62,11 @@ cabecera('Inicio', 'index.php');
 <?php endforeach; ?></ul></section>
 <?php endif; ?>
 
+<section class="caja auto-teaser">
+  <div class="caja-head"><h2>🔒 Automatiza tu negocio <small>Próximamente</small></h2><a href="bloqueado.php">Ver todo</a></div>
+  <div class="hub hub-mini"><?php foreach (modulos_bloqueados() as $k => $x): ?><a class="hub-tarjeta" href="bloqueado.php?m=<?= e($k) ?>"><span class="hub-ico" aria-hidden="true"><?= $x['ico'] ?></span><b><?= e($x['titulo']) ?></b><span class="hub-candado">🔒</span></a><?php endforeach; ?></div>
+</section>
+
 <section class="caja estado">
   <h3>Estado</h3>
   <ul>

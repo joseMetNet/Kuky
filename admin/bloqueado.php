@@ -1,32 +1,45 @@
 <?php
-/* Panel Kuky — módulos que se pueden activar más adelante (vista previa bloqueada) */
+/* Panel Kuky — automatizaciones que se pueden activar más adelante (vista previa bloqueada, en gris) */
 declare(strict_types=1);
 require __DIR__ . '/../privado/lib/admin.php';
 requiere_login();
-$mods = [
-    'personal' => ['Control de ingreso de personal', 'Sepa a qué hora llega y sale cada persona de su equipo, en cada sede, sin planillas de papel.', [
-        'Registro de entrada y salida desde el celular, con código QR en cada sede.',
-        'Horas trabajadas por persona, por semana y por quincena, listas para la nómina.',
-        'Alertas de llegadas tarde y turnos sin cubrir.',
-        'Reporte descargable para contabilidad.',
-    ], ['Persona', 'Sede', 'Entrada', 'Salida', 'Horas'], [['Ana M.', 'La 23', '8:52 a. m.', '5:04 p. m.', '8 h 12 min'], ['Carlos R.', 'El Pasaje', '9:10 a. m.', '7:01 p. m.', '9 h 51 min'], ['Luisa P.', 'La 23', '10:58 a. m.', '—', 'En turno']]],
-    'ventas' => ['Visibilidad de ventas', 'Vea en un solo tablero cuánto vende cada sede, qué productos salen más y a qué horas, día por día.', [
-        'Ventas del día, la semana y el mes por sede, comparadas con el periodo anterior.',
-        'Productos más vendidos: pasteles, albóndigas, tamales, combos y congelados.',
-        'Horas pico para organizar mejor los turnos y la producción.',
-        'Pedidos que llegan por la página, WhatsApp y la tienda en línea, en un mismo lugar.',
-    ], ['Sede', 'Hoy', 'Semana', 'Producto estrella'], [['Kuky de la 23', '$ •.•••.•••', '$ ••.•••.•••', 'Pastel de pollo'], ['Kuky del Pasaje', '$ •.•••.•••', '$ ••.•••.•••', 'Combo onces'], ['Domicilios', '$ •••.•••', '$ •.•••.•••', 'Caja de congelados']]],
-];
-$m = $mods[$_GET['m'] ?? ''] ?? $mods['personal'];
-cabecera($m[0], 'bloqueado.php?m=' . (isset($mods[$_GET['m'] ?? '']) ? $_GET['m'] : 'personal'));
+$mods = modulos_bloqueados();
+$clave = $_GET['m'] ?? '';
+if (!isset($mods[$clave])) {
+    cabecera('Automatiza tu negocio', 'bloqueado.php');
+    ?>
+<section class="bloqueo-hub">
+  <span class="sello">🔒 Próximamente · módulos para activar</span>
+  <h1>Automatiza los procesos de Kuky</h1>
+  <p class="sub">Su panel puede crecer con estas herramientas. Están bloqueadas por ahora: toque cualquiera para ver lo que haría por su negocio.</p>
+  <div class="hub">
+  <?php foreach ($mods as $k => $x): ?>
+    <a class="hub-tarjeta" href="bloqueado.php?m=<?= e($k) ?>">
+      <span class="hub-ico" aria-hidden="true"><?= $x['ico'] ?></span>
+      <b><?= e($x['titulo']) ?></b>
+      <small><?= e($x['corto']) ?></small>
+      <span class="hub-candado">🔒 Bloqueado</span>
+    </a>
+  <?php endforeach; ?>
+  </div>
+  <p class="cta"><b>¿Quiere activar alguno?</b> Escríbale a MetNet y lo configuramos para sus sedes.</p>
+</section>
+<?php
+    pie();
+    exit;
+}
+$m = $mods[$clave];
+cabecera($m['titulo'], 'bloqueado.php?m=' . $clave);
 ?>
 <section class="bloqueo">
   <span class="sello">🔒 Módulo bloqueado · disponible para activar</span>
-  <h1><?= e($m[0]) ?></h1>
-  <p class="sub"><?= e($m[1]) ?></p>
-  <ul><?php foreach ($m[2] as $x) echo '<li>' . e($x) . '</li>'; ?></ul>
-  <p><b>¿Le interesa?</b> Escríbale a MetNet para activarlo en su panel.</p>
-  <div class="vista" aria-hidden="true"><table class="tabla-ed"><thead><tr><?php foreach ($m[3] as $c) echo '<th>' . e($c) . '</th>'; ?></tr></thead><tbody>
-  <?php foreach ($m[4] as $f) echo '<tr><td>' . implode('</td><td>', array_map('e', $f)) . '</td></tr>'; ?></tbody></table></div>
+  <h1><span aria-hidden="true"><?= $m['ico'] ?></span> <?= e($m['titulo']) ?></h1>
+  <p class="sub"><?= e($m['texto']) ?></p>
+  <ul><?php foreach ($m['puntos'] as $x) echo '<li>' . e($x) . '</li>'; ?></ul>
+  <?php if (!empty($m['kpis'])): ?><div class="vista kpis-falsos" aria-hidden="true"><?php foreach ($m['kpis'] as [$n, $l]) echo '<div><b>' . e($n) . '</b><small>' . e($l) . '</small></div>'; ?></div><?php endif; ?>
+  <div class="vista" aria-hidden="true"><table class="tabla-ed"><thead><tr><?php foreach ($m['cols'] as $c) echo '<th>' . e($c) . '</th>'; ?></tr></thead><tbody>
+  <?php foreach ($m['filas'] as $f) echo '<tr><td>' . implode('</td><td>', array_map('e', $f)) . '</td></tr>'; ?></tbody></table></div>
+  <div class="acciones-falsas" aria-hidden="true"><?php foreach ($m['botones'] as $b) echo '<button type="button" disabled>' . e($b) . '</button>'; ?></div>
+  <p class="cta"><b>¿Le interesa?</b> Escríbale a MetNet para activarlo en su panel. <a href="bloqueado.php">Ver todas las automatizaciones</a></p>
 </section>
 <?php pie();

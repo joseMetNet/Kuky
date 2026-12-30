@@ -14,7 +14,7 @@ if (!defined('KUKY_PUBLICO')) {   // la página pública en modo edición no lle
     header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
 }
 
-const KUKY_V = '1';
+const KUKY_V = '2';
 const KUKY_INACTIVIDAD = 3600;        // cierra la sesión tras 1 hora sin uso
 const KUKY_SESION_MAX = 12 * 3600;    // y siempre a las 12 horas
 
@@ -96,8 +96,9 @@ function menu_panel(array $u): array {
     $m['Clientes'] = ['resenas.php' => ['Reseñas' . ($nuevas ? ' <i class="badge">' . $nuevas . '</i>' : ''), '★']];
     $m['Blog'] = ['blog.php' => ['Artículos' . ($borr ? ' <i class="badge">' . $borr . '</i>' : ''), '¶'], 'articulo.php' => ['Escribir artículo', '+']];
     $m['Posicionamiento'] = ['analytics.php' => ['Google Analytics', '↗'], 'palabras.php' => ['Palabras clave e ideas', '⌕']];
-    // módulos que se pueden activar más adelante (se muestran en negrilla con candado)
-    $m['Próximamente'] = ['bloqueado.php?m=personal' => ['Control de ingreso de personal', '🔒'], 'bloqueado.php?m=ventas' => ['Visibilidad de ventas', '🔒']];
+    // módulos que se pueden activar más adelante (se muestran en gris, en negrilla y con candado)
+    $m['Automatizaciones · próximamente'] = ['bloqueado.php' => ['Ver todas', '🔒']];
+    foreach (modulos_bloqueados() as $k => $x) $m['Automatizaciones · próximamente']['bloqueado.php?m=' . $k] = [$x['titulo'], '🔒'];
     if (es_super($u)) $m['Ajustes']['usuarios.php'] = ['Usuarios', '◎'];
     $m['Ajustes']['cuenta.php'] = ['Mi cuenta', '⚙'];
     return $m;
@@ -115,7 +116,7 @@ function cabecera(string $titulo, string $activo = ''): void {
             foreach ($items as $href => [$txt, $ico]) {
                 $bloq = str_starts_with($href, 'bloqueado.php');
                 $cl = trim(($activo === $href ? 'on ' : '') . ($bloq ? 'bloq' : ''));
-                echo '<a href="' . e($href) . '"' . ($cl ? ' class="' . $cl . '"' : '') . ($activo === $href ? ' aria-current="page"' : '') . '><span class="ico" aria-hidden="true">' . ($bloq ? '★' : $ico) . '</span><span>' . ($bloq ? '<b>' . $txt . '</b>' : $txt) . '</span>' . ($bloq ? '<span class="candado" aria-label="Bloqueado">🔒</span>' : '') . '</a>';
+                echo '<a href="' . e($href) . '"' . ($cl ? ' class="' . $cl . '"' : '') . ($activo === $href ? ' aria-current="page"' : '') . '><span class="ico" aria-hidden="true">' . ($bloq ? (modulos_bloqueados()[substr($href, 16)]['ico'] ?? '★') : $ico) . '</span><span>' . ($bloq ? '<b>' . $txt . '</b>' : $txt) . '</span>' . ($bloq ? '<span class="candado" aria-label="Bloqueado">🔒</span>' : '') . '</a>';
             }
         }
         echo '</nav><div class="quien"><a href="cuenta.php"><b>' . e($u['nombre'] ?: $u['usuario']) . '</b><small>' . e(roles()[$u['rol']] ?? '') . '</small></a>'
@@ -228,3 +229,46 @@ function clave_debil(string $c, string $usuario = ''): string {
     if (preg_match('/^(kuky|somoskuky|pasteles|12345|password|contraseña|qwerty)/i', $c)) return 'Esa contraseña es muy fácil de adivinar.';
     return '';
 }
+
+/* Automatizaciones bloqueadas: se muestran en gris para que el cliente vea lo que puede activar */
+function modulos_bloqueados(): array {
+    return [
+    'personal' => ['ico' => '☝', 'titulo' => 'Control de personal con huella', 'corto' => 'Entradas y salidas con lector de huella en cada sede.',
+        'texto' => 'Sepa a qué hora llega y sale cada persona de su equipo, en cada sede, con un lector de huella. Sin planillas ni marcaciones por otros.',
+        'puntos' => ['Lector biométrico de huella en La 23 y en El Pasaje, conectado al panel.', 'Horas trabajadas, extras, recargos nocturnos y dominicales por persona, listas para la nómina.', 'Alertas de llegadas tarde, ausencias y turnos sin cubrir, por WhatsApp o correo.', 'Programación de turnos por sede y reporte quincenal descargable para contabilidad.'],
+        'kpis' => [['12', 'personas en turno'], ['3', 'llegadas tarde hoy'], ['148 h', 'horas extra en el mes']],
+        'cols' => ['Persona', 'Sede', 'Huella entrada', 'Huella salida', 'Horas'], 'filas' => [['Ana M.', 'La 23', '☝ 6:52 a. m.', '☝ 3:04 p. m.', '8 h 12 min'], ['Carlos R.', 'El Pasaje', '☝ 9:10 a. m.', '☝ 7:01 p. m.', '9 h 51 min'], ['Luisa P.', 'La 23', '☝ 10:58 a. m.', '—', 'En turno']],
+        'botones' => ['Registrar huella', 'Programar turnos', 'Exportar nómina']],
+    'ventas' => ['ico' => '▤', 'titulo' => 'Visibilidad de ventas', 'corto' => 'Cuánto vende cada sede, qué productos y a qué horas.',
+        'texto' => 'Vea en un solo tablero cuánto vende cada sede, qué productos salen más y a qué horas, día por día.',
+        'puntos' => ['Ventas del día, la semana y el mes por sede, comparadas con el periodo anterior.', 'Productos más vendidos: pasteles, albóndigas, tamales, combos y congelados.', 'Horas pico para organizar mejor los turnos y la producción.', 'Pedidos de la página, WhatsApp y la tienda en línea en un mismo lugar.'],
+        'kpis' => [['$ •.•••.•••', 'ventas de hoy'], ['+ ••%', 'contra la semana pasada'], ['•••', 'pasteles vendidos']],
+        'cols' => ['Sede', 'Hoy', 'Semana', 'Producto estrella'], 'filas' => [['Kuky de la 23', '$ •.•••.•••', '$ ••.•••.•••', 'Pastel de pollo'], ['Kuky del Pasaje', '$ •.•••.•••', '$ ••.•••.•••', 'Combo onces'], ['Domicilios', '$ •••.•••', '$ •.•••.•••', 'Caja de congelados']],
+        'botones' => ['Ver por sede', 'Comparar meses', 'Descargar informe']],
+    'inventario' => ['ico' => '▦', 'titulo' => 'Inventario de insumos', 'corto' => 'Harina, pollo, carne y empaques con alertas de mínimo.',
+        'texto' => 'Lleve el inventario de insumos y producto terminado de cada sede y del congelador, y sepa qué se está acabando antes de que pase.',
+        'puntos' => ['Existencias de harina, pollo, carne de res, mantequilla, empaques y bolsas al vacío.', 'Descuento automático del inventario con cada venta según la receta de cada producto.', 'Alerta de stock mínimo y sugerencia de cuánto pedir.', 'Control de lotes y fechas de vencimiento de los congelados (registro INVIMA).'],
+        'kpis' => [['4', 'insumos bajo el mínimo'], ['2', 'lotes por vencer'], ['$ •.•••.•••', 'valor del inventario']],
+        'cols' => ['Insumo', 'Sede', 'Existencia', 'Mínimo', 'Estado'], 'filas' => [['Harina de trigo', 'Planta', '38 kg', '50 kg', '⚠ Pedir'], ['Pechuga de pollo', 'Planta', '22 kg', '15 kg', 'OK'], ['Bolsas al vacío', 'La 23', '140 und', '300 und', '⚠ Pedir']],
+        'botones' => ['Registrar entrada', 'Hacer conteo', 'Ver lotes']],
+    'proveedores' => ['ico' => '⛟', 'titulo' => 'Proveedores y compras', 'corto' => 'Órdenes de compra, precios y pagos a proveedores.',
+        'texto' => 'Organice a sus proveedores, compare precios y genere órdenes de compra desde las alertas del inventario.',
+        'puntos' => ['Directorio de proveedores con contacto, productos y condiciones de pago.', 'Orden de compra en un clic, enviada por WhatsApp o correo al proveedor.', 'Historial de precios por insumo para negociar mejor.', 'Cuentas por pagar con fechas de vencimiento y recordatorios.'],
+        'kpis' => [['9', 'proveedores activos'], ['3', 'órdenes por recibir'], ['$ •.•••.•••', 'por pagar esta semana']],
+        'cols' => ['Proveedor', 'Insumo', 'Última compra', 'Precio', 'Pago'], 'filas' => [['Molinos •••••', 'Harina de trigo', '26 dic', '$ ••.••• / bulto', 'Vence 5 ene'], ['Avícola •••••', 'Pechuga de pollo', '28 dic', '$ ••.••• / kg', 'Pagado'], ['Empaques •••••', 'Bolsas al vacío', '20 dic', '$ ••• / und', 'Vence 10 ene']],
+        'botones' => ['Nueva orden de compra', 'Agregar proveedor', 'Cuentas por pagar']],
+    'produccion' => ['ico' => '♨', 'titulo' => 'Planeación de producción', 'corto' => 'Cuántos pasteles hornear cada día según las ventas.',
+        'texto' => 'Sepa cada mañana cuántos pasteles, albóndigas y tamales preparar en cada sede, según lo que se vende cada día de la semana.',
+        'puntos' => ['Plan de producción diario por sede calculado con el historial de ventas.', 'Recetas con costo por unidad y margen de cada producto.', 'Registro de mermas y producto sobrante.', 'Lista de insumos que se necesitan para el plan del día.'],
+        'kpis' => [['•••', 'pasteles a hornear hoy'], ['•%', 'merma de la semana'], ['$ •.•••', 'costo por pastel']],
+        'cols' => ['Producto', 'La 23', 'El Pasaje', 'Congelados', 'Total'], 'filas' => [['Pastel de pollo', '•••', '•••', '•••', '•••'], ['Albóndiga de res', '••', '••', '•••', '•••'], ['Tamal', '••', '••', '••', '•••']],
+        'botones' => ['Ver plan de mañana', 'Editar recetas', 'Registrar merma']],
+    'pedidos' => ['ico' => '✉', 'titulo' => 'Pedidos y domicilios', 'corto' => 'Pedidos de WhatsApp y la página en un tablero.',
+        'texto' => 'Reciba los pedidos de WhatsApp, la página y la tienda en línea en un solo tablero, y siga cada domicilio hasta la entrega.',
+        'puntos' => ['Tablero de pedidos: nuevo, en preparación, en camino y entregado.', 'Mensajes automáticos de WhatsApp al cliente en cada paso.', 'Asignación de domiciliario y tiempo de entrega por barrio.', 'Clientes frecuentes y su historial de pedidos.'],
+        'kpis' => [['••', 'pedidos hoy'], ['•• min', 'tiempo promedio de entrega'], ['••', 'clientes frecuentes']],
+        'cols' => ['Pedido', 'Cliente', 'Canal', 'Estado'], 'filas' => [['#1042', 'Mariana •.', 'WhatsApp', 'En camino'], ['#1043', 'Jorge •.', 'Página web', 'En preparación'], ['#1044', 'Sofía •.', 'Tienda en línea', 'Nuevo']],
+        'botones' => ['Nuevo pedido', 'Asignar domiciliario', 'Ver mapa']],
+    ];
+}
+
