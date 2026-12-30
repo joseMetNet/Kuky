@@ -1,1 +1,11 @@
 herramientas
+admin
+privado
+api
+subidas
+*.php
+**/*.php
+.htaccess
+**/.htaccess
+.user.ini
+GUIA-INSTALACION.md

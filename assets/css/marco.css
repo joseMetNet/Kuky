@@ -1,0 +1,81 @@
+/* Generado por herramientas/marco.py desde index.html: no editar a mano */
+@font-face { font-family: 'Montserrat'; font-weight: 200; src: url('/assets/fonts/montserrat-latin-200-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Montserrat'; font-weight: 300; src: url('/assets/fonts/montserrat-latin-300-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Montserrat'; font-weight: 400; src: url('/assets/fonts/montserrat-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Montserrat'; font-weight: 700; src: url('/assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Bambi'; src: url('/assets/fonts/bambi.woff2') format('woff2'), url('/assets/fonts/BambiHandwritten.ttf') format('truetype'); font-display: swap; }
+:root {
+  --amarillo: #F6EB16; --cafe: #3E2A14; --naranja: #F26822; --azul: #00124F;
+  --blanco: #FFFFFF; --crema: #FFF8DF; --crema-2: #FFF1C2; --suave: #6B5A45; --linea: #EADFC2;
+  --verde: #1E8E3E; --rojo: #B42318;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Montserrat', system-ui, sans-serif; font-weight: 300; color: var(--cafe); background: var(--crema); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.5px; margin: 0; line-height: 1.05; }
+.script { font-family: 'Bambi', cursive; font-weight: 400; }
+.etq { font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; font: 700 16px/1 'Montserrat', system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+.btn-naranja { background: var(--naranja); color: #fff; box-shadow: 0 8px 18px rgba(242,104,34,.3); }
+.btn-cafe { background: var(--cafe); color: #fff; }
+.btn-amarillo { background: var(--amarillo); color: var(--cafe); }
+.btn-borde { background: #fff; color: var(--cafe); border: 2px solid var(--cafe); }
+.btn-wa { background: #1FAF54; color: #fff; }
+.cabecera { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(1180px, calc(100% - 20px)); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.nav { pointer-events: auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 7px 7px 16px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; box-shadow: 0 10px 30px rgba(62,42,20,.14); }
+.nav .logo img { height: 50px; width: auto; }
+.nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-weight: 700; font-size: 15px; }
+.nav ul a { text-decoration: none; }
+.nav ul a:hover { color: var(--naranja); }
+.estados { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--cafe); color: #fff; font-weight: 700; font-size: 13px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 16px rgba(62,42,20,.18); text-decoration: none; white-space: nowrap; }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: #34C759; box-shadow: 0 0 0 3px rgba(52,199,89,.25); }
+.pill.cerrada i { background: #FF6B5B; box-shadow: 0 0 0 3px rgba(255,107,91,.25); }
+@media (max-width: 900px) { .nav ul { display: none; } }
+@media (max-width: 560px) { .estados { flex-wrap: nowrap; } .nav .btn { min-height: 44px; padding: 0 16px; font-size: 14px; } .nav .logo img { height: 40px; } .cabecera { top: 8px; width: calc(100% - 16px); } .pill { font-size: 11px; padding: 5px 9px; gap: 6px; } .estados { gap: 6px; } }
+.script .inv { display: inline-block; font-style: normal; transform: rotate(180deg); margin-right: 2px; }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes correr { to { transform: translateX(-50%); } }
+@keyframes cae { from { transform: translateY(-30px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flotar { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+.inv-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .inv-grid { grid-template-columns: 1fr; } }
+.inv-nota { font-size: 13px !important; color: var(--suave); }
+.pie .col.invima-pie { flex-direction: row; align-items: center; justify-content: center; gap: 16px; flex-basis: 100%; border-top: 1px solid rgba(255,255,255,.15); padding-top: 22px; }
+.pie .col.invima-pie img { height: 76px; width: 76px; background: #fff; border-radius: 50%; padding: 3px; object-fit: contain; }
+.pie .col.invima-pie div { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+[hidden] { display: none !important; }
+footer { background: var(--cafe); color: #fff; }
+.pie { max-width: 1320px; margin: 0 auto; padding: 32px 20px 110px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 36px; }
+.pie img { height: 72px; width: auto; }
+.pie .col { display: flex; flex-direction: column; gap: 5px; font-size: 15px; line-height: 1.45; }
+.pie .col b { color: var(--amarillo); font-weight: 700; font-size: 16px; }
+.pie a { text-decoration: none; }
+.pie .legal { font-size: 14px; font-weight: 200; }
+.pie .firma { font-family: 'Bambi', cursive; font-size: 26px; color: var(--amarillo); }
+.modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(62,42,20,.55); padding: 16px; }
+.modal.abierto { display: flex; }
+@media (min-width: 700px) { .modal { align-items: center; } }
+.cajita { width: min(480px, 100%); background: #fff; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 10px; animation: entra .25s ease; }
+.cajita h3 { font-size: 24px; }
+.cajita p { margin: 0; }
+.op { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 2px solid var(--linea); text-decoration: none; }
+.op:hover { border-color: var(--naranja); }
+.op b { font-weight: 800; font-size: 17px; }
+.op small { display: block; font-size: 13px; margin-top: 2px; }
+.wa-flotante { position: fixed; right: 24px; bottom: 24px; z-index: 55; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.wa-flotante .burbuja { background: #fff; color: var(--cafe); font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; box-shadow: 0 8px 20px rgba(62,42,20,.18); transition: opacity .2s, transform .2s; }
+.wa-flotante .circulo { position: relative; width: 62px; height: 62px; border-radius: 50%; background: #1FAF54; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(31,175,84,.45); transition: transform .15s; }
+.wa-flotante .circulo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1FAF54; animation: latido 2.2s ease-out infinite; z-index: -1; }
+.wa-flotante:hover .circulo { transform: scale(1.06); }
+.wa-flotante svg { width: 34px; height: 34px; }
+@keyframes latido { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 760px) { .wa-flotante { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } .wa-flotante .burbuja { display: none; } .wa-flotante .circulo { width: 54px; height: 54px; } .wa-flotante svg { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .wa-flotante .circulo::before { animation: none; } }
+@media (max-width: 760px) { .pie { padding-bottom: 90px; } }

@@ -1,43 +1,14 @@
-/* Blog Kuky — mismo sistema visual de la página principal (V1.1) */
-@font-face { font-family: 'Montserrat'; font-weight: 300; src: url('../assets/fonts/montserrat-latin-300-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Montserrat'; font-weight: 400; src: url('../assets/fonts/montserrat-latin-400-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Montserrat'; font-weight: 700; src: url('../assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Bambi'; src: url('../assets/fonts/BambiHandwritten.ttf') format('truetype'); font-display: swap; }
-
-:root {
-  --amarillo: #F6EB16; --cafe: #3E2A14; --naranja: #F26822;
-  --crema: #FFF8DF; --crema-2: #FFF1C2; --suave: #6B5A45; --linea: #EADFC2;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html, body { overflow-x: clip; }
-body { margin: 0; font-family: 'Montserrat', system-ui, sans-serif; font-weight: 300; color: var(--cafe); background: var(--crema); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-img { display: block; max-width: 100%; }
-h1, h2, h3 { font-weight: 800; letter-spacing: -0.5px; margin: 0; line-height: 1.1; }
-.script { font-family: 'Bambi', cursive; font-weight: 400; }
+/* Blog Kuky — el encabezado, el pie y lo básico vienen de /assets/css/marco.css (igual que la portada) */
+.etq { color: var(--naranja); }
 .script .inv { display: inline-block; font-style: normal; transform: rotate(180deg); margin-right: 2px; }
-.etq { font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--naranja); }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0; font: 700 15px/1 'Montserrat', system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s ease; }
-.btn:hover { transform: translateY(-2px); }
-.btn-naranja { background: var(--naranja); color: #fff; box-shadow: 0 8px 18px rgba(242,104,34,.3); }
-.btn-borde { background: #fff; color: var(--cafe); border: 2px solid var(--cafe); }
+main { padding-top: 132px; }
+@media (max-width: 560px) { main { padding-top: 112px; } }
+.progreso { top: 0; }
 .btn-amarillo { background: var(--amarillo); color: var(--cafe); }
 
 /* Barra de lectura */
 .progreso { position: fixed; top: 0; left: 0; height: 4px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--naranja); z-index: 80; }
 
-/* Cabecera */
-.cab { position: sticky; top: 0; z-index: 60; background: rgba(255,248,223,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
-.cab .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 72px; }
-.cab .logo img { height: 48px; width: auto; }
-.cab nav { display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 15px; }
-.cab nav a { text-decoration: none; }
-.cab nav a:hover { color: var(--naranja); }
-@media (max-width: 640px) { .cab nav .solo-pc { display: none; } .cab .btn { min-height: 42px; padding: 0 16px; font-size: 14px; } .cab .logo img { height: 40px; } }
 
 /* Migas */
 .migas { font-size: 14px; color: var(--suave); padding-top: 22px; }
@@ -121,13 +92,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.5px; margin: 0; line-height: 1
 .blog-cab p { font-size: 18px; line-height: 1.6; max-width: 640px; margin: 14px auto 0; }
 .blog-lista { padding: 34px 0 70px; }
 
-/* Pie */
-.pie { background: var(--cafe); color: #fff; }
-.pie .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; padding-top: 30px; padding-bottom: 30px; font-size: 15px; }
-.pie img { height: 60px; width: auto; }
-.pie a { text-decoration: none; }
-.pie a:hover { color: var(--amarillo); }
-.pie .firma { font-family: 'Bambi', cursive; font-size: 26px; color: var(--amarillo); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 560px) { .portada img { box-shadow: 6px 6px 0 var(--cafe); border-radius: 20px; } }

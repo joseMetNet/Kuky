@@ -35,8 +35,9 @@
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../assets/img/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="blog.css?v=1">
+<link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/marco.css?v=2">
+<link rel="stylesheet" href="blog.css?v=2">
 <meta property="article:published_time" content="2026-12-30">
 <meta property="article:section" content="Nuestra historia">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kuky, desde 1973: la historia del pastel que Manizales lleva en el corazón", "description": "De un pequeño local a la Carrera 23: más de cinco décadas de hojaldre crocante, relleno generoso y la salsa rosada que solo nosotros sabemos hacer.", "image": ["https://somoskuky.com/blog/img/historia-kuky.jpg"], "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "es-CO", "author": {"@type": "Organization", "name": "Kuky", "url": "https://somoskuky.com/", "logo": {"@type": "ImageObject", "url": "https://somoskuky.com/assets/img/favicon-512.png"}}, "publisher": {"@type": "Organization", "name": "Kuky", "url": "https://somoskuky.com/", "logo": {"@type": "ImageObject", "url": "https://somoskuky.com/assets/img/favicon-512.png"}}, "mainEntityOfPage": "https://somoskuky.com/blog/historia-kuky-manizales-desde-1973.html", "wordCount": 296, "articleSection": "Nuestra historia"}</script>
@@ -45,11 +46,23 @@
 </head>
 <body>
 <div class="progreso" aria-hidden="true"></div>
-<header class="cab"><div class="wrap">
-  <a class="logo" href="../index.html" aria-label="Kuky, inicio"><img src="../assets/img/logo-simbolo.svg" alt="Kuky, deliciosa tradición desde 1973" width="96" height="48"></a>
-  <nav aria-label="Principal"><a class="solo-pc" href="../index.html">Inicio</a><a class="solo-pc" href="index.html">Blog</a><a class="solo-pc" href="../index.html#caja">Arma tu caja</a>
-  <a class="btn btn-naranja" href="https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20el%20blog%20y%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">Pedir</a></nav>
-</div></header>
+<header class="cabecera">
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="/#inicio" aria-label="Kuky, inicio"><img src="/assets/img/logo-simbolo.webp" alt="Kuky, deliciosa tradición desde 1973" width="70" height="50"></a>
+    <ul>
+      <li><a href="/#inicio">Momentos</a></li>
+      <li><a href="/#caja">Arma tu caja</a></li>
+      <li><a href="/#congelados">Congelados</a></li>
+      <li><a href="/#sedes">Sedes</a></li>
+      <li data-blog-nav><a href="/blog/">Blog</a></li>
+    </ul>
+    <button class="btn btn-naranja" data-pedir>Pide en línea</button>
+  </nav>
+  <div class="estados" aria-live="polite" data-noedit>
+    <a class="pill" href="/#sedes" data-pill="23"><i></i><span>Kuky de la 23</span></a>
+    <a class="pill" href="/#sedes" data-pill="pasaje"><i></i><span>Kuky del Pasaje</span></a>
+  </div>
+</header>
 <main>
 <article>
   <div class="wrap"><nav class="migas" aria-label="Ruta"><ol><li><a href="../index.html">Inicio</a></li><li><a href="index.html">Blog</a></li><li aria-current="page">Kuky, desde 1973</li></ol></nav></div>
@@ -101,12 +114,32 @@
 </a></div></div>
 </section>
 </main>
-<footer class="pie"><div class="wrap">
-  <img src="../assets/img/logo-simbolo.svg" alt="Kuky" width="120" height="60">
-  <span>Kuky de la 23 · Carrera 23 # 28-39 · Kuky del Pasaje · Calle 20A # 21-15 · Manizales</span>
-  <a href="https://wa.me/573147867851" target="_blank" rel="noopener">WhatsApp 314 786 7851</a>
-  <span class="firma">Somos Kuky</span>
-</div></footer>
+<footer>
+  <div class="pie">
+    <img src="/assets/img/logo-simbolo.webp" alt="Kuky" width="101" height="72" loading="lazy">
+    <div class="col"><b>Kuky de la 23</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales">Carrera 23 # 28-39, Manizales</a></div>
+    <div class="col"><b>Kuky del Pasaje</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales">Calle 20A # 21-15, Manizales</a></div>
+    <div class="col"><b>Contacto</b><a href="https://wa.me/573147867851">WhatsApp 314 786 7851</a><a href="mailto:info@somoskuky.com">info@somoskuky.com</a><a href="https://www.instagram.com/somoskuky/">Instagram @somoskuky</a></div>
+    <div class="col legal"><span class="firma">Somos Kuky</span><span>Política de tratamiento de datos</span></div>
+    <div class="col invima-pie"><img src="/assets/img/invima.webp" alt="Sello INVIMA" width="76" height="76" loading="lazy"><div><b>Registro sanitario INVIMA</b><span>Pasteles con pollo · RSA-8020-2026</span><span>Albóndiga de res · RSA-8018-2026</span></div></div>
+  </div>
+</footer>
+<a class="wa-flotante" href="https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20solicitar%20algo." target="_blank" rel="noopener" aria-label="¿Te ayudamos? Escríbenos por WhatsApp">
+  <span class="burbuja">¿Te ayudamos? Escríbenos</span>
+  <span class="circulo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.6 1.9 6.6L3 29l7-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
+</a>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t">
+  <div class="cajita">
+    <button class="cerrar" id="cerrar">Cerrar ✕</button>
+    <h3 id="modal-t" data-noedit>¿Cómo quieres pedir?</h3>
+    <p id="modal-sub" data-noedit>Elige tu sede y te llevamos al menú completo.</p>
+    <a class="op" href="https://somoskuky1.bibisoft.co/tienda/productos" target="_blank" rel="noopener"><span><b>Kuky de la 23</b><small data-sede-txt="23">Carrera 23 # 28-39</small></span><span>→</span></a>
+    <a class="op" href="https://somoskuky2.bibisoft.co/tienda/productos" target="_blank" rel="noopener"><span><b>Kuky del Pasaje</b><small data-sede-txt="pasaje">Calle 20A # 21-15</small></span><span>→</span></a>
+    <a class="op" id="op-wa" href="https://wa.me/573147867851" target="_blank" rel="noopener"><span><b>Por WhatsApp</b><small>314 786 7851 · domicilio a casi toda Manizales</small></span><span>→</span></a>
+  </div>
+</div>
+<script type="application/json" id="cms-datos">{"contacto": {"whatsapp": "573147867851", "whatsapp_visible": "314 786 7851", "correo": "info@somoskuky.com", "instagram": "somoskuky"}, "horarios": {"23": {"nom": "Kuky de la 23", "sem": ["09:00", "20:00"], "dom": ["11:00", "19:00"]}, "pasaje": {"nom": "Kuky del Pasaje", "sem": ["09:00", "19:00"], "dom": null}}, "domicilio": {"desde": 4000, "hasta": 16000}, "congelados": {"pastel": {"n": "Pastel congelado", "c": "pasteles", "p": 5000, "img": "pastel", "reg": "RSA-8020-2026"}, "albondiga": {"n": "Albóndiga congelada", "c": "albóndigas", "p": 6000, "img": "albondiga", "reg": "RSA-8018-2026"}, "tamal": {"n": "Tamal congelado", "c": "tamales", "p": 14500, "img": "tamal", "reg": ""}}, "sugeridas": [["Domingo: 6 pasteles + 6 albóndigas", {"pastel": 6, "albondiga": 6, "tamal": 0}], ["Diciembre: 4 tamales", {"pastel": 0, "albondiga": 0, "tamal": 4}], ["Oficina: 12 pasteles", {"pastel": 12, "albondiga": 0, "tamal": 0}]], "momentos": [{"id": "desayuno", "label": "Desayuno", "cuando": "antes de las 10", "frase": "tu desayuno", "kicker": "Para arrancar el día", "titulo": "Tamal + tinto", "items": [["Tamal (mixto, cerdo o pollo)", 16500], ["Tinto", 3000]], "img": ["tamal-combo"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "media", "label": "Media mañana", "cuando": "10 a. m. – 12 m.", "frase": "tu media mañana", "kicker": "El clásico de siempre", "titulo": "Pastel + avena", "items": [["Pastel Kuky con salsa rosada", 6000], ["Avena de la casa", 8500]], "img": ["pastel", "avena"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "almuerzo", "label": "Almuerzo", "cuando": "12 m. – 3 p. m.", "frase": "tu almuerzo", "kicker": "Sabor a casa", "titulo": "Albóndiga con arepa + jugo", "items": [["Albóndiga Kuky con arepa", 7000], ["Jugo natural", 8000]], "img": ["albondiga", "jugo"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "onces", "label": "Onces", "cuando": "3 – 6 p. m.", "frase": "tus onces", "kicker": "El antojo de la tarde", "titulo": "Pincho + capuccino", "items": [["Pincho", 6000], ["Capuccino", 5500]], "img": ["pincho"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "visita", "label": "Llegó visita", "cuando": "a cualquier hora", "frase": "la visita", "kicker": "Para quedar como un rey", "titulo": "Aprobado por la Abuela", "items": [["4 pasteles + 4 albóndigas", null]], "total": 48900, "img": ["pastel", "albondiga"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "familia", "label": "En familia", "cuando": "fin de semana", "frase": "la familia", "kicker": "Que no falte nadie", "titulo": "Que no falte nadie", "items": [["8 albóndigas", null], ["Gaseosa de 1,5 L", "gratis"]], "total": 51900, "img": ["albondiga"], "bg": "#FFF8DF", "fg": "#3E2A14"}, {"id": "diciembre", "label": "Diciembre", "cuando": "temporada", "frase": "diciembre", "kicker": "Se siente la Navidad", "titulo": "Se siente Diciembre", "items": [["2 tamales para compartir", null]], "total": 35900, "img": ["tamal"], "bg": "#FFF8DF", "fg": "#3E2A14"}]}</script>
+<script src="/assets/js/marco.js" defer></script>
 <script>
 (function () {
   var bar = document.querySelector('.progreso'), cuerpo = document.querySelector('.cuerpo');

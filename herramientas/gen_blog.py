@@ -174,22 +174,19 @@ def cabeza(titulo, desc, url, img, tipo='article'):
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../assets/img/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="blog.css?v=1">
+<link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/marco.css?v=2">
+<link rel="stylesheet" href="blog.css?v=2">
 '''
 
-CAB = f'''<header class="cab"><div class="wrap">
-  <a class="logo" href="../index.html" aria-label="Kuky, inicio"><img src="../assets/img/logo-simbolo.svg" alt="Kuky, deliciosa tradición desde 1973" width="96" height="48"></a>
-  <nav aria-label="Principal"><a class="solo-pc" href="../index.html">Inicio</a><a class="solo-pc" href="index.html">Blog</a><a class="solo-pc" href="../index.html#caja">Arma tu caja</a>
-  <a class="btn btn-naranja" href="{WA}?text=Hola%20Kuky%2C%20vengo%20desde%20el%20blog%20y%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">Pedir</a></nav>
-</div></header>'''
-
-PIE = '''<footer class="pie"><div class="wrap">
-  <img src="../assets/img/logo-simbolo.svg" alt="Kuky" width="120" height="60">
-  <span>Kuky de la 23 · Carrera 23 # 28-39 · Kuky del Pasaje · Calle 20A # 21-15 · Manizales</span>
-  <a href="https://wa.me/573147867851" target="_blank" rel="noopener">WhatsApp 314 786 7851</a>
-  <span class="firma">Somos Kuky</span>
-</div></footer>'''
+# Encabezado y pie: los mismos de la portada (se sacan de index.html)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marco
+_INDEX = open(os.path.join(SITIO, 'index.html'), encoding='utf-8').read()
+open(os.path.join(SITIO, 'assets/css/marco.css'), 'w', encoding='utf-8').write(marco.marco_css(_INDEX))
+_M = marco.marco_html(_INDEX)
+CAB = _M['cab']
+PIE = _M['pie'] + '\n' + _M['extra'] + '\n<script src="/assets/js/marco.js" defer></script>'
 
 ORG = {"@type": "Organization", "name": "Kuky", "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/assets/img/favicon-512.png"}}
 
