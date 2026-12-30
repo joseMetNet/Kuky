@@ -37,7 +37,7 @@ cabecera('Google Analytics', 'analytics.php');
   <section class="caja vacio">
     <h2>Falta conectar Google Analytics con el panel</h2>
     <p>Son dos pasos de la guía de instalación (paso 7):</p>
-    <ol class="pasos"><li>La propiedad de Google Analytics de somoskuky.com (ID de medición G-1LQ9440MGT). La página ya tiene la etiqueta de Google (GTM-MD4CSZKP) y mide visitas, clics a WhatsApp, a la tienda, a Cómo llegar y las reseñas.</li>
+    <ol class="pasos"><li>La propiedad de Google Analytics de somoskuky.com (ID de medición G-1LQ9440MGT). La página ya tiene la etiqueta de Google Analytics (G-1LQ9440MGT) y mide visitas, clics a WhatsApp, a la tienda, a Cómo llegar y las reseñas.</li>
     <li>Crear una cuenta de servicio en Google Cloud, darle acceso de «Lector» a la propiedad, subir su llave JSON al hosting y poner el ID numérico de la propiedad en <code>kuky-config.php</code>. Con eso las cifras se ven aquí.</li></ol>
     <p><a class="btn-sec" href="https://analytics.google.com/" target="_blank" rel="noopener">Abrir Google Analytics ↗</a></p>
   </section>

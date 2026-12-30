@@ -29,7 +29,7 @@ return [
         'para' => ['info@somoskuky.com', 'marianamezanaranjo@gmail.com'],
     ],
 
-    // Google Analytics 4 y Search Console (pasos 7 y 8 de la guía). La página ya mide con la etiqueta GTM-MD4CSZKP.
+    // Google Analytics 4 y Search Console (pasos 7 y 8 de la guía). La página ya mide con la etiqueta G-1LQ9440MGT.
     'ga4' => [
         'medicion' => 'G-1LQ9440MGT',
         'property_id' => '',          // ID NUMÉRICO de la propiedad (Administrar → Detalles de la propiedad)

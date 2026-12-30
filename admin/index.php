@@ -65,7 +65,7 @@ cabecera('Inicio', 'index.php');
 <section class="caja estado">
   <h3>Estado</h3>
   <ul>
-    <li class="<?= $medicion ? 'ok' : 'mal' ?>"><?= $medicion ? 'La página tiene la etiqueta de Google Analytics (GTM-MD4CSZKP).' : 'Falta la etiqueta de Google Analytics en index.html.' ?></li>
+    <li class="<?= $medicion ? 'ok' : 'mal' ?>"><?= $medicion ? 'La página tiene la etiqueta de Google Analytics (G-1LQ9440MGT).' : 'Falta la etiqueta de Google Analytics en index.html.' ?></li>
     <li class="<?= ga4_configurado() ? 'ok' : 'mal' ?>"><?= ga4_configurado() ? 'Google Analytics conectado al panel.' : 'Las cifras de Google Analytics aún no se ven en el panel (guía, paso 7).' ?></li>
     <li class="<?= sc_configurado() ? 'ok' : 'mal' ?>"><?= sc_configurado() ? 'Search Console conectado: ve las búsquedas reales en Palabras clave.' : 'Falta conectar Google Search Console (guía, paso 8).' ?></li>
   </ul>

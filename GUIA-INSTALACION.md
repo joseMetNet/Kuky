@@ -63,7 +63,7 @@ cPanel → **Email Accounts** → **Create**.
 4. Si los avisos llegan a Spam en Gmail, márquelos como «No es spam» la primera vez.
 
 ## 7. Google Analytics dentro del panel
-La página ya mide visitas con la etiqueta de Google **GTM-MD4CSZKP** (propiedad G-1LQ9440MGT). Para ver las cifras en el panel:
+La página ya mide visitas con la etiqueta de Google Analytics **G-1LQ9440MGT**. Para ver las cifras en el panel:
 1. En Google Analytics → **Administrar** → **Detalles de la propiedad**, copie el **ID de la propiedad** (solo números) y póngalo en `ga4 → property_id`.
 2. En **Google Cloud Console** (console.cloud.google.com), con la misma cuenta de Google:
    - Cree un proyecto «Kuky» (o use uno existente).

@@ -2,20 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- Etiqueta de Google (GTM-MD4CSZKP) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD4CSZKP"></script>
+<!-- Etiqueta de Google Analytics (G-1LQ9440MGT) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1LQ9440MGT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  gtag('config', 'G-1LQ9440MGT');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    var h = a.getAttribute('href') || '';
-    if (h.indexOf('wa.me') > -1) dataLayer.push({ event: 'clic_whatsapp', texto: (a.textContent || '').trim().slice(0, 60) });
-    else if (h.indexOf('google.com/maps') > -1) dataLayer.push({ event: 'clic_mapa', texto: (a.textContent || '').trim().slice(0, 60) });
-    else if (h.indexOf('bibisoft.co') > -1) dataLayer.push({ event: 'clic_tienda', texto: (a.textContent || '').trim().slice(0, 60) });
-    else if (h.indexOf('blog/') > -1) dataLayer.push({ event: 'clic_blog', texto: (a.textContent || '').trim().slice(0, 60) });
+    var h = a.getAttribute('href') || '', t = { texto: (a.textContent || '').trim().slice(0, 60) };
+    if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', t);
+    else if (h.indexOf('google.com/maps') > -1) gtag('event', 'clic_mapa', t);
+    else if (h.indexOf('bibisoft.co') > -1) gtag('event', 'clic_tienda', t);
+    else if (h.indexOf('blog/') > -1) gtag('event', 'clic_blog', t);
   });
 </script>
 
@@ -951,7 +951,7 @@ footer { background: var(--cafe); color: #fff; }
         var g = $('gracias-google'), pre = porWa ? 'Envía el mensaje que se abrió en WhatsApp.' : '¡Gracias! Tu opinión ya le llegó al equipo de Kuky.';
         if (st.est >= 4 && G[st.sede]) { g.href = G[st.sede]; g.hidden = false; $('gracias-txt').textContent = pre + ' Y si quieres ayudarnos todavía más, déjanos tus estrellas en Google.'; }
         else { g.hidden = true; $('gracias-txt').textContent = pre + (porWa ? ' Lo leemos y, si dejaste tu nombre, te respondemos.' : ' La leemos con cariño para seguir mejorando.'); }
-        (window.dataLayer = window.dataLayer || []).push({ event: 'envio_resena', sede: st.sede, estrellas: st.est, recomendacion: st.nps });
+        if (window.gtag) gtag('event', 'envio_resena', { sede: st.sede, estrellas: st.est, recomendacion: st.nps });
         f.hidden = true; $('res-gracias').hidden = false;
       }
       if (API) {

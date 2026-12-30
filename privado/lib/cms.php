@@ -293,7 +293,7 @@ function pagina_render(bool $editar = false): string {
         $h = preg_replace('#<!--BLOG-->.*?<!--/BLOG-->#s', '', $h, 1);
         $h = preg_replace('#\s*<li data-blog-nav>.*?</li>#s', '', $h, 1);
     }
-    // la etiqueta de Google Analytics (GTM-MD4CSZKP) ya viene en index.html
+    // la etiqueta de Google Analytics (G-1LQ9440MGT) ya viene en index.html
     // en el hosting las reseñas se guardan en el panel (el formulario lo detecta con esta marca)
     $h = preg_replace('#<meta charset="utf-8">#', '<meta charset="utf-8">' . "\n" . '<meta name="kuky-api" content="1">', $h, 1);
     if (!$editar) cache_set($clave, $h, 86400);
