@@ -2,6 +2,20 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+<!-- Etiqueta de Google (GTM-MD4CSZKP) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD4CSZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') > -1) dataLayer.push({ event: 'clic_whatsapp', texto: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('google.com/maps') > -1) dataLayer.push({ event: 'clic_mapa', texto: (a.textContent || '').trim().slice(0, 60) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kuky, desde 1973: la historia del pastel que Manizales lleva en el corazón | Blog Kuky</title>
 <meta name="description" content="De un pequeño local a la Carrera 23: más de cinco décadas de hojaldre crocante, relleno generoso y la salsa rosada que solo nosotros sabemos hacer.">

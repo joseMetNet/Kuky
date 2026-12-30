@@ -2,6 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Etiqueta de Google (GTM-MD4CSZKP) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD4CSZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') > -1) dataLayer.push({ event: 'clic_whatsapp', texto: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('google.com/maps') > -1) dataLayer.push({ event: 'clic_mapa', texto: (a.textContent || '').trim().slice(0, 60) });
+  });
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kuky — Deliciosa tradición desde 1973</title>
 <meta name="description" content="Pasteles, albóndigas y tamales de Manizales desde 1973. Pide en línea, por WhatsApp o arma tu caja de congelados.">
@@ -903,6 +918,7 @@ footer { background: var(--cafe); color: #fff; }
       var g = $('gracias-google');
       if (st.est >= 4 && G[st.sede]) { g.href = G[st.sede]; g.hidden = false; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Y si quieres ayudarnos todavía más, déjanos tus estrellas en Google.'; }
       else { g.hidden = true; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Lo leemos y, si dejaste tu nombre, te respondemos.'; }
+      (window.dataLayer = window.dataLayer || []).push({ event: 'envio_resena', sede: st.sede, estrellas: st.est, recomendacion: st.nps });
       f.hidden = true; $('res-gracias').hidden = false;
     });
     $('res-otra').addEventListener('click', function () {

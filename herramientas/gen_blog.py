@@ -139,6 +139,8 @@ ART = [
  },
 ]
 
+GTM = '<!-- Etiqueta de Google (GTM-MD4CSZKP) -->\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD4CSZKP"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag(\'js\', new Date());\n  dataLayer.push({ \'gtm.start\': new Date().getTime(), event: \'gtm.js\' });\n  document.addEventListener(\'click\', function (e) {\n    var a = e.target.closest && e.target.closest(\'a[href]\'); if (!a) return;\n    var h = a.getAttribute(\'href\') || \'\';\n    if (h.indexOf(\'wa.me\') > -1) dataLayer.push({ event: \'clic_whatsapp\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n    else if (h.indexOf(\'google.com/maps\') > -1) dataLayer.push({ event: \'clic_mapa\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n  });\n</script>\n'
+
 def e(s): return html.escape(s, quote=True)
 
 def tarjeta(a, pref='', nueva=False):
@@ -153,7 +155,7 @@ def cabeza(titulo, desc, url, img, tipo='article'):
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{GTM}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
