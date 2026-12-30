@@ -185,7 +185,7 @@ section { scroll-margin-top: 120px; }
 /* ===== Arma tu caja ===== */
 .caja-sec { background: var(--crema); padding: 80px 0; }
 .caja-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-@media (max-width: 900px) { .caja-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .caja-grid { grid-template-columns: minmax(0, 1fr); } .caja-grid > * { min-width: 0; } }
 .caja-sec .script { font-size: 34px; }
 .caja-sec h2 { font-size: clamp(36px, 5vw, 62px); text-transform: uppercase; }
 .caja-sec > .wrap p.lead { font-size: 18px; line-height: 1.5; max-width: 520px; margin: 12px 0 18px; }
@@ -421,7 +421,22 @@ footer { background: var(--cafe); color: #fff; }
   .flota, .caja, .franja-pista, .tarjeta, .hueco img { animation: none; }
   .texto { transition: none; }
 }
-</style>
+    .etq-mom { letter-spacing: 1.5px; line-height: 1.5; }
+    .etq-mom .cuando { display: block; letter-spacing: .5px; text-transform: none; font-weight: 600; opacity: .85; }
+    @media (max-width: 480px) {
+      .fila .ctrl button { width: 36px; height: 36px; font-size: 18px; }
+      .fila { gap: 10px; padding: 10px; }
+      .fila img { width: 48px; height: 48px; }
+      .fila .nom b { font-size: 14px; letter-spacing: -.2px; }
+      .fila .nom span { font-size: 13px; }
+      .fila .nom .reg { font-size: 11px; }
+      .ctrl { gap: 4px; flex: none; }
+      .ctrl button { width: 38px; height: 38px; font-size: 19px; }
+      .ctrl output { min-width: 24px; font-size: 18px; }
+      .sugeridas button { font-size: 13px; padding: 0 12px; max-width: 100%; }
+    }
+
+  </style>
 </head>
 <body>
 
@@ -813,7 +828,7 @@ footer { background: var(--cafe); color: #fff; }
     var fotos = m.img.map(function (k, i) { return '<img src="assets/img/' + k + (i ? '-s' : '') + '.webp" alt="" width="' + (i ? 240 : 640) + '" height="' + (i ? 240 : 640) + '"' + (i ? ' decoding="async"' : ' fetchpriority="high"') + '>'; }).join('');
     var msg = encodeURIComponent('Hola Kuky, quiero pedir ' + m.titulo + ' (' + money(total) + ').');
     $('tarjeta-mom').innerHTML = '<article class="tarjeta" aria-live="polite"><div class="fotos-mom">' + fotos + '</div><div>' +
-      '<span class="etq">' + m.kicker + ' · ' + m.cuando + '</span><h2>' + m.titulo + '</h2><ul class="items">' + lis + '</ul>' +
+      '<span class="etq etq-mom">' + m.kicker + ' <span class="cuando">' + m.cuando + '</span></span><h2>' + m.titulo + '</h2><ul class="items">' + lis + '</ul>' +
       '<div class="total"><span>' + (m.total ? 'El combo por' : 'Todo por') + '</span><strong>' + money(total) + '</strong></div>' +
       '<div class="acciones"><button class="btn btn-naranja" data-pedir>Pedir esto</button><a class="btn btn-borde" href="' + WA + msg + '" target="_blank" rel="noopener">WhatsApp</a></div>' +
       '<p class="de-siempre">¿Lo de siempre? <button type="button" id="repetir" data-noedit>Repetir mi último pedido</button></p></div></article>';
