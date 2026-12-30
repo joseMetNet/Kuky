@@ -139,7 +139,7 @@ ART = [
  },
 ]
 
-GTM = '<!-- Etiqueta de Google (GTM-MT47WCDM) -->\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MT47WCDM"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag(\'js\', new Date());\n  dataLayer.push({ \'gtm.start\': new Date().getTime(), event: \'gtm.js\' });\n  document.addEventListener(\'click\', function (e) {\n    var a = e.target.closest && e.target.closest(\'a[href]\'); if (!a) return;\n    var h = a.getAttribute(\'href\') || \'\';\n    if (h.indexOf(\'wa.me\') > -1) dataLayer.push({ event: \'clic_whatsapp\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n    else if (h.indexOf(\'google.com/maps\') > -1) dataLayer.push({ event: \'clic_mapa\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n  });\n</script>\n'
+GTM = '<!-- Etiqueta de Google (GTM-MD4CSZKP) -->\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD4CSZKP"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag(\'js\', new Date());\n  dataLayer.push({ \'gtm.start\': new Date().getTime(), event: \'gtm.js\' });\n  document.addEventListener(\'click\', function (e) {\n    var a = e.target.closest && e.target.closest(\'a[href]\'); if (!a) return;\n    var h = a.getAttribute(\'href\') || \'\';\n    if (h.indexOf(\'wa.me\') > -1) dataLayer.push({ event: \'clic_whatsapp\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n    else if (h.indexOf(\'google.com/maps\') > -1) dataLayer.push({ event: \'clic_mapa\', texto: (a.textContent || \'\').trim().slice(0, 60) });\n  });\n</script>\n'
 
 def e(s): return html.escape(s, quote=True)
 
