@@ -5,7 +5,7 @@ Para cambiar de dominio, cambiar BASE y volver a correr."""
 import json, sys, os, html, re
 
 SITIO = sys.argv[1]
-BASE = 'https://pasteleskuky.vercel.app'
+BASE = 'https://somoskuky.com'
 WA = 'https://wa.me/573147867851'
 FECHA_PUB = '2026-12-30'
 
