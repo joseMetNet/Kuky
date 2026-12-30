@@ -275,20 +275,71 @@ section { scroll-margin-top: 120px; }
 .pie .col.invima-pie img { height: 76px; width: 76px; background: #fff; border-radius: 50%; padding: 3px; object-fit: contain; }
 .pie .col.invima-pie div { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
 
-.resenas { background: #fff; padding: 64px 0; }
-.res-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-@media (max-width: 860px) { .res-grid { grid-template-columns: 1fr; gap: 24px; } .resenas { padding: 52px 0; } }
-.resenas h2 { font-size: clamp(30px, 4vw, 48px); }
+/* ===== Blog en la portada ===== */
+.blog-home { background: #fff; padding: 64px 0; }
+.blog-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 30px; margin-bottom: 28px; }
+.blog-top .etq { color: var(--naranja); }
+.blog-top h2 { font-size: clamp(30px, 4vw, 48px); margin-top: 6px; }
+.blog-top p { margin: 10px 0 0; font-size: 17px; line-height: 1.6; max-width: 560px; }
+.blog-home .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 900px) { .blog-home .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scroll-padding: 20px; } .blog-home .post { scroll-snap-align: start; } .blog-home { padding: 52px 0; } }
+.post { display: flex; flex-direction: column; background: var(--crema); border: 2px solid var(--cafe); border-radius: 24px; overflow: hidden; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.post:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--cafe); }
+.post .foto { overflow: hidden; aspect-ratio: 16/10; border-bottom: 2px solid var(--cafe); }
+.post .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.post:hover .foto img { transform: scale(1.05); }
+.post .txt { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.post .cat { font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--naranja); }
+.post h3 { font-size: 20px; line-height: 1.2; }
+.post p { margin: 0; font-size: 15px; line-height: 1.55; }
+.post .leer { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; }
+.post .leer span:last-child { color: var(--naranja); }
+
+/* ===== Reseñas ===== */
+.resenas { background: var(--crema); padding: 64px 0; }
+.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .res-grid { grid-template-columns: 1fr; gap: 26px; } .resenas { padding: 52px 0; } }
+.res-intro { position: sticky; top: 150px; }
+@media (max-width: 900px) { .res-intro { position: static; } }
+.resenas h2 { font-size: clamp(30px, 4vw, 46px); }
 .resenas .script { font-size: 30px; }
-.resenas p { font-size: 17px; line-height: 1.6; margin: 14px 0 0; max-width: 520px; }
-.estrellas { display: flex; gap: 6px; margin-top: 18px; color: #F5B301; }
-.estrellas svg { width: 34px; height: 34px; }
-.res-sedes { display: grid; gap: 14px; }
-.res-card { display: flex; flex-direction: column; gap: 4px; background: var(--crema); border: 2px solid var(--cafe); border-radius: 24px; padding: 20px 24px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.res-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(62,42,20,.15); }
-.res-card b { font-size: 22px; font-weight: 800; }
-.res-card span { font-size: 15px; color: var(--suave); }
-.res-card em { font-style: normal; font-weight: 800; color: var(--naranja); margin-top: 6px; }
+.res-intro p { font-size: 17px; line-height: 1.6; margin: 14px 0 0; max-width: 480px; }
+.res-google { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+.res-google b { flex-basis: 100%; font-weight: 700; }
+.res-google a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: #fff; border: 2px solid var(--cafe); font-weight: 700; text-decoration: none; }
+.res-google a:hover { background: var(--amarillo); }
+.res-form, .res-gracias { background: #fff; border: 2px solid var(--cafe); border-radius: 28px; padding: 28px; box-shadow: 10px 10px 0 var(--cafe); display: flex; flex-direction: column; gap: 22px; }
+@media (max-width: 560px) { .res-form, .res-gracias { padding: 20px; box-shadow: 6px 6px 0 var(--cafe); } }
+.res-form .campo { display: flex; flex-direction: column; gap: 10px; }
+.res-form .lbl { font-weight: 700; font-size: 17px; }
+.res-form .lbl span { font-weight: 300; color: var(--suave); }
+.sede-sel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sede-sel button, .nps button { font: 700 15px/1 'Montserrat', sans-serif; color: var(--cafe); background: #fff; border: 2px solid var(--linea); border-radius: 14px; min-height: 50px; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.sede-sel button:hover, .nps button:hover { border-color: var(--cafe); }
+.sede-sel button.on { background: var(--cafe); border-color: var(--cafe); color: var(--amarillo); }
+.estrellas-sel { display: flex; justify-content: space-between; gap: 6px; max-width: 420px; }
+.estrellas-sel .est { background: none; border: 0; padding: 4px; cursor: pointer; transition: transform .15s; }
+.estrellas-sel .est:hover { transform: scale(1.12); }
+.estrellas-sel svg { width: clamp(40px, 9vw, 54px); height: clamp(40px, 9vw, 54px); fill: var(--crema-2); stroke: #E3D3A6; stroke-width: 1.2; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.estrellas-sel .est.on svg { fill: #F5B301; stroke: #D99A00; }
+.est-txt { font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
+.nps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+.nps button { min-height: 46px; border-radius: 12px; padding: 0; }
+.nps button.on { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+@media (max-width: 560px) { .nps { grid-template-columns: repeat(6, 1fr); } }
+.nps-ext { display: flex; justify-content: space-between; font-size: 13px; font-weight: 400; color: var(--suave); }
+.res-form textarea, .res-form input[type=text] { font: 400 16px/1.5 'Montserrat', sans-serif; color: var(--cafe); background: var(--crema); border: 2px solid var(--linea); border-radius: 16px; padding: 14px 16px; resize: vertical; }
+.res-form textarea:focus, .res-form input[type=text]:focus { outline: none; border-color: var(--naranja); }
+.autoriza { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.autoriza input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--naranja); flex: none; }
+.res-error { margin: -8px 0 0; color: var(--rojo); font-weight: 700; font-size: 14px; min-height: 0; }
+.res-error:empty { display: none; }
+.res-form .btn { align-self: flex-start; }
+.res-nota { font-size: 13px; color: var(--suave); margin-top: -12px; }
+.res-gracias { align-items: flex-start; }
+.res-gracias .script { font-size: 40px; color: var(--naranja); }
+.res-gracias h3 { font-size: 28px; }
+.res-gracias p { margin: 0; font-size: 17px; line-height: 1.6; }
 
 /* ===== Pie en una línea ===== */
 footer { background: var(--cafe); color: #fff; }
@@ -347,6 +398,7 @@ footer { background: var(--cafe); color: #fff; }
       <li><a href="#caja">Arma tu caja</a></li>
       <li><a href="#congelados">Congelados</a></li>
       <li><a href="#sedes">Sedes</a></li>
+      <li><a href="#blog">Blog</a></li>
     </ul>
     <button class="btn btn-naranja" data-pedir>Pide en línea</button>
   </nav>
@@ -534,18 +586,79 @@ footer { background: var(--cafe); color: #fff; }
   </div>
 </section>
 
-<!-- ===== 10. Reseñas ===== -->
-<section class="resenas" id="resenas" aria-label="Califica a Kuky">
-  <div class="wrap res-grid">
-    <div>
-      <span class="script">tu opinión nos alimenta</span>
-      <h2>¿Ya probaste Kuky? Cuéntale a Manizales</h2>
-      <p>Si te gustó tu pastel, tu albóndiga o nuestra salsa rosada, déjanos tu calificación en Google. Nos ayuda a que más gente descubra el sabor de siempre.</p>
-      <div class="estrellas" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+<!-- ===== 10. Blog ===== -->
+<section class="blog-home" id="blog" aria-labelledby="blog-t">
+  <div class="wrap">
+    <div class="blog-top">
+      <div><span class="etq">Blog Kuky</span><h2 id="blog-t">Historias con sabor a tradición</h2><p>Recetas para tus congelados, nuestra historia y guías para que el antojo alcance para todos.</p></div>
+      <a class="btn btn-borde" href="blog/index.html" target="_blank" rel="noopener">Ver todo el blog</a>
     </div>
-    <div class="res-sedes">
-      <a class="res-card" href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales" target="_blank" rel="noopener"><b>Kuky de la 23</b><span>Carrera 23 # 28-39</span><em>Calificar en Google →</em></a>
-      <a class="res-card" href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales" target="_blank" rel="noopener"><b>Kuky del Pasaje</b><span>Calle 20A # 21-15</span><em>Calificar en Google →</em></a>
+    <div class="posts">
+<a class="post" href="blog/como-preparar-pasteles-congelados-crocantes.html" target="_blank" rel="noopener">
+  <div class="foto"><img src="blog/img/congelados-crocantes-640.jpg" alt="Pastel Kuky dorado recién salido del horno" loading="lazy" width="640" height="360"></div>
+  <div class="txt"><span class="cat">En tu cocina</span><h3>Cómo preparar los pasteles congelados Kuky para que queden crocantes</h3><p>Directo del congelador al aceite, al horno o a la freidora de aire: tiempos, temperaturas y los errores que le quitan el crac al hojaldre.</p><span class="leer"><span>4 min de lectura</span><span>Leer →</span></span></div>
+</a><a class="post" href="blog/historia-kuky-manizales-desde-1973.html" target="_blank" rel="noopener">
+  <div class="foto"><img src="blog/img/historia-kuky-640.jpg" alt="Foto del álbum familiar de Kuky en sus primeros años" loading="lazy" width="640" height="360"></div>
+  <div class="txt"><span class="cat">Nuestra historia</span><h3>Kuky, desde 1973: la historia del pastel que Manizales lleva en el corazón</h3><p>De un pequeño local a la Carrera 23: más de cinco décadas de hojaldre crocante, relleno generoso y la salsa rosada que solo nosotros sabemos hacer.</p><span class="leer"><span>3 min de lectura</span><span>Leer →</span></span></div>
+</a><a class="post" href="blog/cuantos-pasteles-pedir-para-una-reunion.html" target="_blank" rel="noopener">
+  <div class="foto"><img src="blog/img/pasteles-para-compartir-640.jpg" alt="Pasteles, albóndigas y tamales Kuky servidos para compartir" loading="lazy" width="640" height="360"></div>
+  <div class="txt"><span class="cat">Para compartir</span><h3>¿Cuántos pasteles pedir para una reunión? Guía para armar tu caja Kuky</h3><p>Onces en la oficina, almuerzo de domingo o novena de diciembre: cuántos pasteles, albóndigas y tamales calcular por persona y cuánto cuesta cada caja.</p><span class="leer"><span>4 min de lectura</span><span>Leer →</span></span></div>
+</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11. Reseñas ===== -->
+<section class="resenas" id="resenas" aria-labelledby="res-t">
+  <div class="wrap res-grid">
+    <div class="res-intro">
+      <span class="script">tu opinión nos alimenta</span>
+      <h2 id="res-t">¿Ya probaste Kuky? Cuéntanos cómo te fue</h2>
+      <p>Si te gustó tu pastel, tu albóndiga o nuestra salsa rosada, o si hay algo que podamos hacer mejor, escríbenos. Leemos cada opinión.</p>
+      <div class="res-google">
+        <b>¿Nos calificas también en Google?</b>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales" target="_blank" rel="noopener">Kuky de la 23 →</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales" target="_blank" rel="noopener">Kuky del Pasaje →</a>
+      </div>
+    </div>
+    <form class="res-form" id="res-form" novalidate>
+      <div class="campo">
+        <span class="lbl" id="l-sede">¿En qué sede estuviste?</span>
+        <div class="sede-sel" role="radiogroup" aria-labelledby="l-sede">
+          <button type="button" data-v="Kuky de la 23" role="radio" aria-checked="true" class="on">La 23</button>
+          <button type="button" data-v="Kuky del Pasaje" role="radio" aria-checked="false">El Pasaje</button>
+          <button type="button" data-v="Domicilio" role="radio" aria-checked="false">Domicilio</button>
+        </div>
+      </div>
+      <div class="campo">
+        <span class="lbl" id="l-est">¿Cómo calificas tu experiencia?</span>
+        <div class="estrellas-sel" role="radiogroup" aria-labelledby="l-est"><button type="button" class="est" data-v="1" role="radio" aria-checked="false" aria-label="1 estrella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button><button type="button" class="est" data-v="2" role="radio" aria-checked="false" aria-label="2 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button><button type="button" class="est" data-v="3" role="radio" aria-checked="false" aria-label="3 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button><button type="button" class="est" data-v="4" role="radio" aria-checked="false" aria-label="4 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button><button type="button" class="est" data-v="5" role="radio" aria-checked="false" aria-label="5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button></div>
+        <span class="est-txt" id="est-txt">Toca las estrellas</span>
+      </div>
+      <div class="campo">
+        <span class="lbl" id="l-nps">¿Nos recomendarías con tus amigos y familia?</span>
+        <div class="nps" role="radiogroup" aria-labelledby="l-nps"><button type="button" data-v="0" role="radio" aria-checked="false">0</button><button type="button" data-v="1" role="radio" aria-checked="false">1</button><button type="button" data-v="2" role="radio" aria-checked="false">2</button><button type="button" data-v="3" role="radio" aria-checked="false">3</button><button type="button" data-v="4" role="radio" aria-checked="false">4</button><button type="button" data-v="5" role="radio" aria-checked="false">5</button><button type="button" data-v="6" role="radio" aria-checked="false">6</button><button type="button" data-v="7" role="radio" aria-checked="false">7</button><button type="button" data-v="8" role="radio" aria-checked="false">8</button><button type="button" data-v="9" role="radio" aria-checked="false">9</button><button type="button" data-v="10" role="radio" aria-checked="false">10</button></div>
+        <div class="nps-ext"><span>0 · Nada probable</span><span>10 · ¡Claro que sí!</span></div>
+      </div>
+      <div class="campo">
+        <label class="lbl" for="res-msg">Cuéntanos más <span>(opcional)</span></label>
+        <textarea id="res-msg" rows="4" maxlength="600" placeholder="Lo que más te gustó y lo que podemos mejorar…"></textarea>
+      </div>
+      <div class="campo">
+        <label class="lbl" for="res-nom">Tu nombre <span>(opcional)</span></label>
+        <input id="res-nom" type="text" maxlength="60" autocomplete="given-name" placeholder="Para saber a quién agradecerle">
+      </div>
+      <label class="autoriza"><input type="checkbox" id="res-ok"> <span>Autorizo a Kuky a tratar mis datos para responder mi opinión, según su política de tratamiento de datos.</span></label>
+      <p class="res-error" id="res-error" role="alert"></p>
+      <button class="btn btn-naranja" type="submit">Enviar mi opinión</button>
+      <small class="res-nota">Tu opinión se envía por WhatsApp a Kuky.</small>
+    </form>
+    <div class="res-gracias" id="res-gracias" hidden>
+      <span class="script"><i class="inv">!</i>Gracias!</span>
+      <h3>Tu opinión ya va para Kuky</h3>
+      <p id="gracias-txt">Envía el mensaje que se abrió en WhatsApp y listo.</p>
+      <a class="btn btn-amarillo" id="gracias-google" href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales" target="_blank" rel="noopener" hidden>Calificarnos en Google</a>
+      <button type="button" class="btn btn-borde" id="res-otra">Escribir otra opinión</button>
     </div>
   </div>
 </section>
@@ -742,6 +855,54 @@ footer { background: var(--cafe); color: #fff; }
   pintarCaja();
   render();
 })();
+
+  /* ===== Reseñas: se envían por WhatsApp ===== */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); }, WA = 'https://wa.me/573147867851?text=';
+    var f = $('res-form'); if (!f) return;
+    var st = { sede: 'Kuky de la 23', est: 0, nps: null };
+    var TXT = ['Toca las estrellas', 'Muy mala', 'Mala', 'Regular', 'Buena', '¡Excelente!'];
+    var G = { 'Kuky de la 23': 'https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales', 'Kuky del Pasaje': 'https://www.google.com/maps/search/?api=1&query=Kuky+Calle+20A+21-15+Manizales' };
+    function grupo(sel, fn) {
+      var bs = f.querySelectorAll(sel + ' button');
+      bs.forEach(function (b) { b.addEventListener('click', function () { fn(b.getAttribute('data-v'), bs, b); }); });
+    }
+    function marca(bs, b) { bs.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); }); }
+    grupo('.sede-sel', function (v, bs, b) { st.sede = v; marca(bs, b); });
+    grupo('.nps', function (v, bs, b) { st.nps = +v; marca(bs, b); });
+    var ests = f.querySelectorAll('.est');
+    function pinta(n) { ests.forEach(function (x, i) { x.classList.toggle('on', i < n); }); }
+    ests.forEach(function (b, i) {
+      b.addEventListener('click', function () { st.est = i + 1; pinta(st.est); ests.forEach(function (x, j) { x.setAttribute('aria-checked', j === i); }); $('est-txt').textContent = TXT[st.est]; });
+      b.addEventListener('mouseenter', function () { pinta(i + 1); });
+      b.addEventListener('mouseleave', function () { pinta(st.est); });
+    });
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var err = $('res-error');
+      if (!st.est) { err.textContent = 'Elige de 1 a 5 estrellas.'; return; }
+      if (!$('res-ok').checked) { err.textContent = 'Marca la casilla de autorización para enviar tu opinión.'; return; }
+      err.textContent = '';
+      var nom = $('res-nom').value.trim(), msg = $('res-msg').value.trim();
+      var t = 'Hola Kuky, les dejo mi opinión desde la web.\n\n' +
+        'Sede: ' + st.sede + '\n' +
+        'Calificación: ' + '★★★★★'.slice(0, st.est) + '☆☆☆☆☆'.slice(0, 5 - st.est) + ' (' + st.est + ' de 5)\n' +
+        (st.nps !== null ? '¿Nos recomendaría?: ' + st.nps + ' de 10\n' : '') +
+        (msg ? 'Comentario: ' + msg + '\n' : '') +
+        (nom ? 'Nombre: ' + nom + '\n' : '') +
+        'Autorizo el tratamiento de mis datos.';
+      window.open(WA + encodeURIComponent(t), '_blank', 'noopener');
+      var g = $('gracias-google');
+      if (st.est >= 4 && G[st.sede]) { g.href = G[st.sede]; g.hidden = false; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Y si quieres ayudarnos todavía más, déjanos tus estrellas en Google.'; }
+      else { g.hidden = true; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Lo leemos y, si dejaste tu nombre, te respondemos.'; }
+      f.hidden = true; $('res-gracias').hidden = false;
+    });
+    $('res-otra').addEventListener('click', function () {
+      f.reset(); st.est = 0; st.nps = null; pinta(0); $('est-txt').textContent = TXT[0];
+      f.querySelectorAll('.nps button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      $('res-gracias').hidden = true; f.hidden = false;
+    });
+  })();
 </script>
 </body>
 </html>
