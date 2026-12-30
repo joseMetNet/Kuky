@@ -322,7 +322,14 @@ section { scroll-margin-top: 120px; }
 /* ===== Reseñas ===== */
 [hidden] { display: none !important; }
 .resenas { background: var(--crema); padding: 64px 0; }
-.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: stretch; }
+.res-intro { display: flex; flex-direction: column; }
+.res-foto { position: relative; margin: 28px 0 0; flex: 1; min-height: 240px; }
+.res-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; border-radius: 28px; border: 2px solid var(--cafe); }
+.res-foto figcaption { position: absolute; left: 18px; bottom: 18px; background: var(--amarillo); color: var(--cafe); border: 2px solid var(--cafe); border-radius: 18px; padding: 10px 16px; display: flex; flex-direction: column; line-height: 1.15; transform: rotate(-3deg); }
+.res-foto figcaption b { font-weight: 800; font-size: 20px; }
+.res-foto figcaption span { font-size: 14px; font-weight: 400; }
+@media (max-width: 900px) { .res-foto { display: none; } }
 @media (max-width: 900px) { .res-grid { grid-template-columns: 1fr; gap: 26px; } .resenas { padding: 52px 0; } }
 .resenas h2 { font-size: clamp(30px, 4vw, 46px); }
 .resenas .script { font-size: 30px; }
@@ -331,7 +338,7 @@ section { scroll-margin-top: 120px; }
 .res-google b { flex-basis: 100%; font-weight: 700; }
 .res-google a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: #fff; border: 2px solid var(--cafe); font-weight: 700; text-decoration: none; }
 .res-google a:hover { background: var(--amarillo); }
-.res-form, .res-gracias { background: #fff; border: 2px solid var(--cafe); border-radius: 28px; padding: 28px; box-shadow: 10px 10px 0 var(--cafe); display: flex; flex-direction: column; gap: 22px; }
+.res-form, .res-gracias { background: #fff; border: 2px solid var(--cafe); border-radius: 28px; padding: 28px; box-shadow: 10px 10px 0 var(--cafe); display: flex; flex-direction: column; gap: 18px; }
 @media (max-width: 560px) { .res-form, .res-gracias { padding: 20px; box-shadow: 6px 6px 0 var(--cafe); } }
 .res-form .campo { display: flex; flex-direction: column; gap: 10px; }
 .res-form .lbl { font-weight: 700; font-size: 17px; }
@@ -643,6 +650,10 @@ footer { background: var(--cafe); color: #fff; }
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales" target="_blank" rel="noopener">Kuky de la 23 →</a>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales" target="_blank" rel="noopener">Kuky del Pasaje →</a>
       </div>
+      <figure class="res-foto">
+        <img src="assets/img/bodegon.jpg" alt="Pasteles, albóndigas y pinchos Kuky servidos para compartir" loading="lazy" width="1600" height="1067">
+        <figcaption><b>Desde 1973</b><span>en Manizales</span></figcaption>
+      </figure>
     </div>
     <form class="res-form" id="res-form" novalidate>
       <div class="campo">
@@ -665,7 +676,7 @@ footer { background: var(--cafe); color: #fff; }
       </div>
       <div class="campo">
         <label class="lbl" for="res-msg">Cuéntanos más <span>(opcional)</span></label>
-        <textarea id="res-msg" rows="4" maxlength="600" placeholder="Lo que más te gustó y lo que podemos mejorar…"></textarea>
+        <textarea id="res-msg" rows="3" maxlength="600" placeholder="Lo que más te gustó y lo que podemos mejorar…"></textarea>
       </div>
       <div class="campo">
         <label class="lbl" for="res-nom">Tu nombre <span>(opcional)</span></label>
