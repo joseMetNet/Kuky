@@ -1,0 +1,39 @@
+/* Panel Kuky: modo edición sobre la página */
+.kuky-editando body{padding-top:44px}
+.kuky-editando #hdr{top:44px}
+.kuky-ed{cursor:pointer;outline:1px dashed rgba(0,205,236,.0);outline-offset:3px;transition:outline-color .15s,background-color .15s}
+.kuky-editando .kuky-ed:hover{outline:2px dashed #F6EB16;background-color:rgba(0,205,236,.08)}
+.kuky-editando img.kuky-ed:hover{outline:3px dashed #F6EB16;filter:brightness(1.08)}
+.kuky-editando .kuky-cambiado{outline:1px dotted rgba(255,196,0,.7)}
+.kuky-sel{outline:3px solid #F6EB16!important;background-color:rgba(0,205,236,.12)!important}
+.kuky-flash{animation:kosflash 2.2s ease}
+@keyframes kosflash{0%,60%{outline:3px solid #2ee59d;outline-offset:4px;background-color:rgba(46,229,157,.18)}100%{outline-color:transparent}}
+.kuky-barra{position:fixed;inset:0 0 auto 0;height:44px;z-index:2147483000;display:flex;align-items:center;gap:16px;padding:0 16px;background:#F6EB16;color:#3E2A14;font:600 14px/1 Montserrat,system-ui,sans-serif}
+.kuky-barra span{font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kuky-barra a{color:#3E2A14;background:rgba(255,255,255,.55);padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.kuky-panel{position:fixed;top:56px;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));z-index:2147483001;background:#fff;color:#3E2A14;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:auto;font:15px/1.45 Montserrat,system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+.kuky-panel[hidden]{display:none}
+.kuky-p-cab{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e6e9f2}
+.kuky-p-cab small{display:block;color:#00a5d2;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.kuky-p-cab b{font-size:17px}
+.kuky-x{border:0;background:#f1f3f8;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer;color:#3E2A14}
+.kuky-form{display:flex;flex-direction:column;gap:12px;padding:16px 18px 20px}
+.kuky-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#3E2A14}
+.kuky-form label small{font-weight:400;color:#6B5A45}
+.kuky-form input[type=text],.kuky-form textarea{width:100%;border:1px solid #E3D3A8;border-radius:10px;padding:10px 12px;font:15px/1.45 Montserrat,system-ui,sans-serif;color:#3E2A14;background:#fff;resize:vertical}
+.kuky-form input:focus,.kuky-form textarea:focus{outline:2px solid #F6EB16;border-color:#F6EB16}
+.kuky-form .kuky-en{color:#6B5A45}
+.kuky-form .kuky-en textarea,.kuky-form .kuky-en input{background:#f7f9fc}
+.kuky-ayuda{margin:-6px 0 0;font-size:12.5px;color:#6B5A45}
+.kuky-foto{background:#0b1e30;border-radius:12px;padding:10px;display:grid;place-items:center}
+.kuky-foto img{max-height:200px;width:auto;max-width:100%;border-radius:8px}
+.kuky-bot{display:flex;gap:8px}
+.kuky-guardar{flex:1;border:0;border-radius:10px;background:#F6EB16;color:#3E2A14;font:700 15px/1 Montserrat,system-ui,sans-serif;padding:13px 14px;cursor:pointer}
+.kuky-cancelar{border:1px solid #E3D3A8;border-radius:10px;background:#fff;color:#3E2A14;font:600 15px/1 Montserrat,system-ui,sans-serif;padding:13px 14px;cursor:pointer}
+.kuky-orig{border:0;background:none;color:#6B5A45;text-decoration:underline;font:13px Montserrat,system-ui,sans-serif;cursor:pointer;align-self:flex-start;padding:0}
+.kuky-panel button:disabled{opacity:.55;cursor:wait}
+.kuky-msg{margin:0;font-size:14px;min-height:1em}
+.kuky-msg.mal{color:#b3261e}.kuky-msg.bien{color:#1b7f4c}
+@media(max-width:640px){.kuky-barra span{display:none}.kuky-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:72vh}}
+.kuky-form .kuky-en{display:none!important}
+.kuky-foto video{max-height:200px;width:100%;border-radius:8px;background:#000}

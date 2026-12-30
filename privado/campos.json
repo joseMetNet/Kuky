@@ -1,0 +1,2224 @@
+{
+ "secciones": [
+  {
+   "id": "cabecera",
+   "nombre": "Encabezado y menú",
+   "claves": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k6"
+   ]
+  },
+  {
+   "id": "momentos",
+   "nombre": "Inicio: ¿qué se te antoja?",
+   "claves": [
+    "k7"
+   ]
+  },
+  {
+   "id": "franja",
+   "nombre": "Franja de avisos",
+   "claves": [
+    "k8",
+    "k9",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16",
+    "k17",
+    "k18",
+    "k19",
+    "k20",
+    "k21",
+    "k22",
+    "k23"
+   ]
+  },
+  {
+   "id": "pedir",
+   "nombre": "Cómo pedir",
+   "claves": [
+    "k24",
+    "k25",
+    "k26",
+    "k27",
+    "k28",
+    "k29",
+    "k30",
+    "k31",
+    "k32"
+   ]
+  },
+  {
+   "id": "caja-sec",
+   "nombre": "Arma tu caja",
+   "claves": [
+    "k33",
+    "k34",
+    "k35",
+    "k36",
+    "k37",
+    "k38",
+    "k39",
+    "k40"
+   ]
+  },
+  {
+   "id": "historia",
+   "nombre": "Del congelador a tu mesa (video del horno)",
+   "claves": [
+    "k41",
+    "k42",
+    "k43",
+    "k44",
+    "k45",
+    "k46",
+    "k47",
+    "k48",
+    "k49",
+    "k50",
+    "k51",
+    "k52",
+    "k53"
+   ]
+  },
+  {
+   "id": "prep",
+   "nombre": "Cómo preparar los congelados",
+   "claves": [
+    "k54",
+    "k55",
+    "k56",
+    "k57",
+    "k58",
+    "k59",
+    "k60",
+    "k61",
+    "k62"
+   ]
+  },
+  {
+   "id": "pinchos",
+   "nombre": "Pinchos (video)",
+   "claves": [
+    "k63",
+    "k64",
+    "k65",
+    "k66",
+    "k67",
+    "k68",
+    "k69"
+   ]
+  },
+  {
+   "id": "salsita",
+   "nombre": "Pasteles (video)",
+   "claves": [
+    "k70",
+    "k71",
+    "k72",
+    "k73",
+    "k74",
+    "k75",
+    "k76"
+   ]
+  },
+  {
+   "id": "historia-corta",
+   "nombre": "Nuestra historia (1973)",
+   "claves": [
+    "k77",
+    "k78",
+    "k79",
+    "k80",
+    "k81",
+    "k82",
+    "k83",
+    "k84"
+   ]
+  },
+  {
+   "id": "sedes",
+   "nombre": "Sedes y domicilios",
+   "claves": [
+    "k85",
+    "k86",
+    "k87",
+    "k88",
+    "k89",
+    "k90",
+    "k91",
+    "k92",
+    "k93",
+    "k94",
+    "k95",
+    "k96",
+    "k97",
+    "k98",
+    "k99",
+    "k100",
+    "k101",
+    "k102",
+    "k103",
+    "k104",
+    "k105",
+    "k106",
+    "k107",
+    "k108",
+    "k109",
+    "k110"
+   ]
+  },
+  {
+   "id": "resenas",
+   "nombre": "Reseñas",
+   "claves": [
+    "k111",
+    "k112",
+    "k113",
+    "k114",
+    "k115",
+    "k116",
+    "k148",
+    "k118",
+    "k119",
+    "k120",
+    "k121"
+   ]
+  },
+  {
+   "id": "pie",
+   "nombre": "Pie de página",
+   "claves": [
+    "k122",
+    "k123",
+    "k124",
+    "k125",
+    "k126",
+    "k127",
+    "k128",
+    "k129",
+    "k130",
+    "k131",
+    "k132",
+    "k133",
+    "k134",
+    "k135",
+    "k136"
+   ]
+  },
+  {
+   "id": "otros",
+   "nombre": "Botón de WhatsApp y ventana de pedido",
+   "claves": [
+    "k137",
+    "k138",
+    "k139",
+    "k140",
+    "k141",
+    "k142",
+    "k143",
+    "k144",
+    "k145",
+    "k146",
+    "k147"
+   ]
+  }
+ ],
+ "campos": {
+  "k1": {
+   "clave": "k1",
+   "tag": "img",
+   "sec": "cabecera",
+   "campos": {
+    "src": {
+     "es": "assets/img/logo-simbolo.webp"
+    },
+    "alt": {
+     "es": "Kuky, deliciosa tradición desde 1973",
+     "en": ""
+    }
+   },
+   "ancho": "70",
+   "alto": "50",
+   "etiqueta": "Logo"
+  },
+  "k2": {
+   "clave": "k2",
+   "tag": "a",
+   "sec": "cabecera",
+   "campos": {
+    "texto": {
+     "es": "Momentos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k3": {
+   "clave": "k3",
+   "tag": "a",
+   "sec": "cabecera",
+   "campos": {
+    "texto": {
+     "es": "Arma tu caja",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k4": {
+   "clave": "k4",
+   "tag": "a",
+   "sec": "cabecera",
+   "campos": {
+    "texto": {
+     "es": "Congelados",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k5": {
+   "clave": "k5",
+   "tag": "a",
+   "sec": "cabecera",
+   "campos": {
+    "texto": {
+     "es": "Sedes",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k6": {
+   "clave": "k6",
+   "tag": "a",
+   "sec": "cabecera",
+   "campos": {
+    "texto": {
+     "es": "Blog",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k7": {
+   "clave": "k7",
+   "tag": "p",
+   "sec": "momentos",
+   "campos": {
+    "texto": {
+     "es": "Te recomendamos según la hora del día. Toca cada momento para ver qué pedir.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k8": {
+   "clave": "k8",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "No somos pastelería",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k9": {
+   "clave": "k9",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Somos tradición",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k10": {
+   "clave": "k10",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Salsa rosada de la casa",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k11": {
+   "clave": "k11",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Desde 1973",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k12": {
+   "clave": "k12",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Hecho en Manizales",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k13": {
+   "clave": "k13",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Registro sanitario INVIMA",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k14": {
+   "clave": "k14",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Domicilios desde $4.000",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k15": {
+   "clave": "k15",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Sin pedido mínimo",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k16": {
+   "clave": "k16",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "No somos pastelería",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k17": {
+   "clave": "k17",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Somos tradición",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k18": {
+   "clave": "k18",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Salsa rosada de la casa",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k19": {
+   "clave": "k19",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Desde 1973",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k20": {
+   "clave": "k20",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Hecho en Manizales",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k21": {
+   "clave": "k21",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Registro sanitario INVIMA",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k22": {
+   "clave": "k22",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Domicilios desde $4.000",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k23": {
+   "clave": "k23",
+   "tag": "span",
+   "sec": "franja",
+   "campos": {
+    "texto": {
+     "es": "Sin pedido mínimo",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k24": {
+   "clave": "k24",
+   "tag": "span",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "1",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k25": {
+   "clave": "k25",
+   "tag": "h3",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "Elige tu sede",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k26": {
+   "clave": "k26",
+   "tag": "p",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "La 23 o El Pasaje. Te mostramos cuál está abierta ahora.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k27": {
+   "clave": "k27",
+   "tag": "span",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "2",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k28": {
+   "clave": "k28",
+   "tag": "h3",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "Arma tu pedido",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k29": {
+   "clave": "k29",
+   "tag": "p",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "Menú completo con precios, sin registrarte para mirar.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k30": {
+   "clave": "k30",
+   "tag": "span",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "3",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k31": {
+   "clave": "k31",
+   "tag": "h3",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "Recibe o recoge",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k32": {
+   "clave": "k32",
+   "tag": "p",
+   "sec": "pedir",
+   "campos": {
+    "texto": {
+     "es": "Domicilio en casi toda Manizales o pasa por él. Pagas en línea.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k33": {
+   "clave": "k33",
+   "tag": "span",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "la tradición, en tu congelador",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k34": {
+   "clave": "k34",
+   "tag": "h2",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "Arma tu caja Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k35": {
+   "clave": "k35",
+   "tag": "p",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "Llévate Kuky congelado y prepáralo cuando quieras. Tu casa va a oler a centro de Manizales.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k36": {
+   "clave": "k36",
+   "tag": "span",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "Cajas sugeridas:",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k37": {
+   "clave": "k37",
+   "tag": "img",
+   "sec": "caja-sec",
+   "campos": {
+    "src": {
+     "es": "assets/img/logo.webp"
+    },
+    "alt": {
+     "es": "",
+     "en": ""
+    }
+   },
+   "ancho": "23",
+   "alto": "30",
+   "etiqueta": "Logo"
+  },
+  "k38": {
+   "clave": "k38",
+   "tag": "em",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "deliciosa tradición",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k39": {
+   "clave": "k39",
+   "tag": "small",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "Este valor no incluye el domicilio.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k40": {
+   "clave": "k40",
+   "tag": "a",
+   "sec": "caja-sec",
+   "campos": {
+    "texto": {
+     "es": "Pedir mi caja por WhatsApp",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://wa.me/573147867851"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k41": {
+   "clave": "k41",
+   "tag": "video",
+   "sec": "historia",
+   "campos": {
+    "video": {
+     "es": "assets/video/horno.mp4"
+    },
+    "poster": {
+     "es": "assets/video/horno-poster.webp"
+    }
+   },
+   "etiqueta": "Video"
+  },
+  "k42": {
+   "clave": "k42",
+   "tag": "span",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Congelados Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k43": {
+   "clave": "k43",
+   "tag": "p",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Desliza y mira cómo un pastel congelado se vuelve el de siempre.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k44": {
+   "clave": "k44",
+   "tag": "span",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Paso 1",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k45": {
+   "clave": "k45",
+   "tag": "h2",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Directo del congelador",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k46": {
+   "clave": "k46",
+   "tag": "p",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "No lo descongeles: va directo al horno, a la freidora de aire o al aceite.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k47": {
+   "clave": "k47",
+   "tag": "span",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Paso 2",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k48": {
+   "clave": "k48",
+   "tag": "h2",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Al horno, hasta dorar",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k49": {
+   "clave": "k49",
+   "tag": "p",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "A 200 °C, unos 30 minutos, hasta que esté dorado por fuera y caliente por dentro.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k50": {
+   "clave": "k50",
+   "tag": "span",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Paso 3",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k51": {
+   "clave": "k51",
+   "tag": "h2",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Nuestros congelados",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k52": {
+   "clave": "k52",
+   "tag": "p",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Listos en tu congelador para cuando se te antojen.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k53": {
+   "clave": "k53",
+   "tag": "a",
+   "sec": "historia",
+   "campos": {
+    "texto": {
+     "es": "Armar mi caja de congelados",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k54": {
+   "clave": "k54",
+   "tag": "span",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "fácil, como en casa",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k55": {
+   "clave": "k55",
+   "tag": "h2",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Así se preparan los congelados",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k56": {
+   "clave": "k56",
+   "tag": "h3",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Pastel y albóndiga · freidora o sartén",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k57": {
+   "clave": "k57",
+   "tag": "p",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Directo del congelador al aceite, a fuego medio (**150 a 180 °C**), de **10 a 15 minutos**, hasta que estén dorados.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k58": {
+   "clave": "k58",
+   "tag": "h3",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Pastel y albóndiga · horno o freidora de aire",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k59": {
+   "clave": "k59",
+   "tag": "p",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Directo del congelador, a **200 °C** durante unos **30 minutos**, hasta que estén dorados y calientes por dentro.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k60": {
+   "clave": "k60",
+   "tag": "h3",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Tamal",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k61": {
+   "clave": "k61",
+   "tag": "p",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Sin sacarlo de su **bolsa al vacío**, sumérgelo congelado en **agua caliente** durante unos **30 minutos**.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k62": {
+   "clave": "k62",
+   "tag": "p",
+   "sec": "prep",
+   "campos": {
+    "texto": {
+     "es": "Antes de servir, confirma que estén calientes por dentro. Si el aceite está muy caliente, se doran por fuera y quedan fríos en el centro.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k63": {
+   "clave": "k63",
+   "tag": "span",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Pinchos Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k64": {
+   "clave": "k64",
+   "tag": "h2",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Dorados, crocantes y *bañados en salsita*",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k65": {
+   "clave": "k65",
+   "tag": "p",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Mira cómo la salsa rosada de la casa cae despacito sobre el apanado dorado, se mete en cada rincón y lo cubre todo. Por fuera, crocante hasta el último mordisco; por dentro, calientico y lleno de sabor.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k66": {
+   "clave": "k66",
+   "tag": "p",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Es de esos antojos que no se planean: aparece a media tarde, a la salida del trabajo o cuando llega visita, y solo se calma con uno… o con dos.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k67": {
+   "clave": "k67",
+   "tag": "span",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Uno nunca es suficiente",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k68": {
+   "clave": "k68",
+   "tag": "a",
+   "sec": "pinchos",
+   "campos": {
+    "texto": {
+     "es": "Pedir por WhatsApp",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20pedir%20pinchos%20con%20salsa%20rosada."
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k69": {
+   "clave": "k69",
+   "tag": "video",
+   "sec": "pinchos",
+   "campos": {
+    "video": {
+     "es": "assets/video/pinchos.mp4"
+    },
+    "poster": {
+     "es": "assets/video/pinchos-poster.webp"
+    }
+   },
+   "etiqueta": "Video"
+  },
+  "k70": {
+   "clave": "k70",
+   "tag": "video",
+   "sec": "salsita",
+   "campos": {
+    "video": {
+     "es": "assets/video/pasteles.mp4"
+    },
+    "poster": {
+     "es": "assets/video/pasteles-poster.webp"
+    }
+   },
+   "etiqueta": "Video"
+  },
+  "k71": {
+   "clave": "k71",
+   "tag": "span",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "Pasteles Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k72": {
+   "clave": "k72",
+   "tag": "h2",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "Crujientes por fuera, *irresistibles* por dentro",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k73": {
+   "clave": "k73",
+   "tag": "p",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "Escúchalo: ese **crac** del hojaldre dorado cuando lo muerdes. Capa sobre capa, crocante hasta la última migaja, y adentro un relleno jugoso y calientico que se derrite en la boca.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k74": {
+   "clave": "k74",
+   "tag": "span",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "salsa rosada",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k75": {
+   "clave": "k75",
+   "tag": "span",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "Un antojo que no se puede resistir",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k76": {
+   "clave": "k76",
+   "tag": "a",
+   "sec": "salsita",
+   "campos": {
+    "texto": {
+     "es": "Pedir por WhatsApp",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20pedir%20pasteles%20con%20salsa%20rosada."
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k77": {
+   "clave": "k77",
+   "tag": "span",
+   "sec": "historia-corta",
+   "campos": {
+    "texto": {
+     "es": "1973",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k78": {
+   "clave": "k78",
+   "tag": "h2",
+   "sec": "historia-corta",
+   "campos": {
+    "texto": {
+     "es": "Manizales tiene un sabor con nombre propio",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k79": {
+   "clave": "k79",
+   "tag": "p",
+   "sec": "historia-corta",
+   "campos": {
+    "texto": {
+     "es": "Todo empezó con un pequeño local de pasteles que, cuatro meses después, llegó a la Carrera 23, donde sigue hoy. Ivo Meza y Marina Naranjo han cuidado durante más de cinco décadas una receta que nunca cambió: hojaldre crocante, relleno generoso y nuestra salsa rosada de la casa.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k80": {
+   "clave": "k80",
+   "tag": "span",
+   "sec": "historia-corta",
+   "campos": {
+    "texto": {
+     "es": "Tradición que conquista generaciones",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k81": {
+   "clave": "k81",
+   "tag": "img",
+   "sec": "historia-corta",
+   "campos": {
+    "src": {
+     "es": "assets/img/kuky-1973-barra.webp"
+    },
+    "alt": {
+     "es": "Clientes conversando en la barra del primer local de Kuky, en los años setenta",
+     "en": ""
+    }
+   },
+   "ancho": "900",
+   "alto": "703",
+   "etiqueta": "Foto"
+  },
+  "k82": {
+   "clave": "k82",
+   "tag": "img",
+   "sec": "historia-corta",
+   "campos": {
+    "src": {
+     "es": "assets/img/kuky-1973-local.webp"
+    },
+    "alt": {
+     "es": "Clientes de pie frente al mostrador del local de Kuky, en los años setenta",
+     "en": ""
+    }
+   },
+   "ancho": "677",
+   "alto": "900",
+   "etiqueta": "Foto"
+  },
+  "k83": {
+   "clave": "k83",
+   "tag": "img",
+   "sec": "historia-corta",
+   "campos": {
+    "src": {
+     "es": "assets/img/kuky-1973-fogon.webp"
+    },
+    "alt": {
+     "es": "Fritando pasteles detrás del mostrador mientras los clientes comen en la barra",
+     "en": ""
+    }
+   },
+   "ancho": "900",
+   "alto": "697",
+   "etiqueta": "Foto"
+  },
+  "k84": {
+   "clave": "k84",
+   "tag": "p",
+   "sec": "historia-corta",
+   "campos": {
+    "texto": {
+     "es": "Fotos de nuestro álbum familiar · toca una para verla al frente",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k85": {
+   "clave": "k85",
+   "tag": "span",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "te esperamos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k86": {
+   "clave": "k86",
+   "tag": "h2",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Sedes y domicilios",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k87": {
+   "clave": "k87",
+   "tag": "h3",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Kuky de la 23",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k88": {
+   "clave": "k88",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Dirección",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k89": {
+   "clave": "k89",
+   "tag": "dd",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Carrera 23 # 28-39, centro",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Valor"
+  },
+  "k90": {
+   "clave": "k90",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Lun a sáb",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k91": {
+   "clave": "k91",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Domingo",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k92": {
+   "clave": "k92",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Pagos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k93": {
+   "clave": "k93",
+   "tag": "dd",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Efectivo, transferencia, Nequi, Daviplata y QR",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Valor"
+  },
+  "k94": {
+   "clave": "k94",
+   "tag": "a",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Pedir aquí",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://somoskuky1.bibisoft.co/tienda/productos"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k95": {
+   "clave": "k95",
+   "tag": "a",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Cómo llegar",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k96": {
+   "clave": "k96",
+   "tag": "h3",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Kuky del Pasaje",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k97": {
+   "clave": "k97",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Dirección",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k98": {
+   "clave": "k98",
+   "tag": "dd",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Calle 20A # 21-15, Pasaje de la Beneficencia",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Valor"
+  },
+  "k99": {
+   "clave": "k99",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Lun a sáb",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k100": {
+   "clave": "k100",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Domingo",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k101": {
+   "clave": "k101",
+   "tag": "dt",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Pagos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k102": {
+   "clave": "k102",
+   "tag": "dd",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Efectivo, transferencia, Nequi, Daviplata, QR y tarjeta",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Valor"
+  },
+  "k103": {
+   "clave": "k103",
+   "tag": "a",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Pedir aquí",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://somoskuky2.bibisoft.co/tienda/productos"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k104": {
+   "clave": "k104",
+   "tag": "a",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Cómo llegar",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Calle+20A+21-15+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k105": {
+   "clave": "k105",
+   "tag": "h3",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Domicilios en Manizales",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k106": {
+   "clave": "k106",
+   "tag": "p",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Llegamos a casi todos los barrios. **Sin pedido mínimo**: solo pagas el domicilio.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k107": {
+   "clave": "k107",
+   "tag": "li",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "WhatsApp 314 786 7851",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k108": {
+   "clave": "k108",
+   "tag": "li",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Rappi",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k109": {
+   "clave": "k109",
+   "tag": "li",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Tienda en línea de cada sede",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k110": {
+   "clave": "k110",
+   "tag": "a",
+   "sec": "sedes",
+   "campos": {
+    "texto": {
+     "es": "Pedir por WhatsApp",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://wa.me/573147867851"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k111": {
+   "clave": "k111",
+   "tag": "span",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "tu opinión nos alimenta",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k112": {
+   "clave": "k112",
+   "tag": "h2",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "¿Ya probaste Kuky? Cuéntanos cómo te fue",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k113": {
+   "clave": "k113",
+   "tag": "p",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Si te gustó tu pastel, tu albóndiga o nuestra salsa rosada, o si hay algo que podamos hacer mejor, escríbenos. Leemos cada opinión.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k114": {
+   "clave": "k114",
+   "tag": "b",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "¿Nos calificas también en Google?",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k115": {
+   "clave": "k115",
+   "tag": "a",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Kuky de la 23 →",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k116": {
+   "clave": "k116",
+   "tag": "a",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Kuky del Pasaje →",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Calle+20A+21-15+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k148": {
+   "clave": "k148",
+   "tag": "video",
+   "sec": "resenas",
+   "campos": {
+    "video": {
+     "es": "assets/video/resenas.mp4"
+    },
+    "poster": {
+     "es": "assets/video/resenas-poster.webp"
+    }
+   },
+   "etiqueta": "Video"
+  },
+  "k118": {
+   "clave": "k118",
+   "tag": "b",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Desde 1973",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k119": {
+   "clave": "k119",
+   "tag": "span",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "en Manizales",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k120": {
+   "clave": "k120",
+   "tag": "h3",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Tu opinión ya va para Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k121": {
+   "clave": "k121",
+   "tag": "a",
+   "sec": "resenas",
+   "campos": {
+    "texto": {
+     "es": "Calificarnos en Google",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k122": {
+   "clave": "k122",
+   "tag": "img",
+   "sec": "pie",
+   "campos": {
+    "src": {
+     "es": "assets/img/logo-simbolo.webp"
+    },
+    "alt": {
+     "es": "Kuky",
+     "en": ""
+    }
+   },
+   "ancho": "101",
+   "alto": "72",
+   "etiqueta": "Logo"
+  },
+  "k123": {
+   "clave": "k123",
+   "tag": "b",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Kuky de la 23",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k124": {
+   "clave": "k124",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Carrera 23 # 28-39, Manizales",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k125": {
+   "clave": "k125",
+   "tag": "b",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Kuky del Pasaje",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k126": {
+   "clave": "k126",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Calle 20A # 21-15, Manizales",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.google.com/maps/search/?api=1&query=Kuky+Calle+20A+21-15+Manizales"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k127": {
+   "clave": "k127",
+   "tag": "b",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Contacto",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k128": {
+   "clave": "k128",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "WhatsApp 314 786 7851",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://wa.me/573147867851"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k129": {
+   "clave": "k129",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "info@somoskuky.com",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "mailto:info@somoskuky.com"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k130": {
+   "clave": "k130",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Instagram @somoskuky",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://www.instagram.com/somoskuky/"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k131": {
+   "clave": "k131",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Somos Kuky",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k132": {
+   "clave": "k132",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Política de tratamiento de datos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k133": {
+   "clave": "k133",
+   "tag": "img",
+   "sec": "pie",
+   "campos": {
+    "src": {
+     "es": "assets/img/invima.webp"
+    },
+    "alt": {
+     "es": "Sello INVIMA",
+     "en": ""
+    }
+   },
+   "ancho": "76",
+   "alto": "76",
+   "etiqueta": "Foto"
+  },
+  "k134": {
+   "clave": "k134",
+   "tag": "b",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Registro sanitario INVIMA",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k135": {
+   "clave": "k135",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Pasteles con pollo · RSA-8020-2026",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k136": {
+   "clave": "k136",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "Albóndiga de res · RSA-8018-2026",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k137": {
+   "clave": "k137",
+   "tag": "a",
+   "sec": "otros",
+   "campos": {
+    "href": {
+     "es": "https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20solicitar%20algo."
+    },
+    "aria": {
+     "es": "¿Te ayudamos? Escríbenos por WhatsApp",
+     "en": ""
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k138": {
+   "clave": "k138",
+   "tag": "span",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "¿Te ayudamos? Escríbenos",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k139": {
+   "clave": "k139",
+   "tag": "a",
+   "sec": "otros",
+   "campos": {
+    "href": {
+     "es": "https://somoskuky1.bibisoft.co/tienda/productos"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k140": {
+   "clave": "k140",
+   "tag": "b",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "Kuky de la 23",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k141": {
+   "clave": "k141",
+   "tag": "small",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "Carrera 23 # 28-39",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k142": {
+   "clave": "k142",
+   "tag": "a",
+   "sec": "otros",
+   "campos": {
+    "href": {
+     "es": "https://somoskuky2.bibisoft.co/tienda/productos"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k143": {
+   "clave": "k143",
+   "tag": "b",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "Kuky del Pasaje",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k144": {
+   "clave": "k144",
+   "tag": "small",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "Calle 20A # 21-15",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k145": {
+   "clave": "k145",
+   "tag": "a",
+   "sec": "otros",
+   "campos": {
+    "href": {
+     "es": "https://wa.me/573147867851"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k146": {
+   "clave": "k146",
+   "tag": "b",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "Por WhatsApp",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k147": {
+   "clave": "k147",
+   "tag": "small",
+   "sec": "otros",
+   "campos": {
+    "texto": {
+     "es": "314 786 7851 · domicilio a casi toda Manizales",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  }
+ }
+}

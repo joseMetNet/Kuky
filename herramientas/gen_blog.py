@@ -185,6 +185,7 @@ import marco
 _INDEX = open(os.path.join(SITIO, 'index.html'), encoding='utf-8').read()
 open(os.path.join(SITIO, 'assets/css/marco.css'), 'w', encoding='utf-8').write(marco.marco_css(_INDEX))
 _M = marco.marco_html(_INDEX)
+GTM = re.search(r'<!-- Etiqueta de Google.*?</script>\s*<script>.*?</script>\n', _INDEX, re.S).group(0)
 CAB = _M['cab']
 PIE = _M['pie'] + '\n' + _M['extra'] + '\n<script src="/assets/js/marco.js" defer></script>'
 
@@ -298,6 +299,13 @@ urls = [BASE + '/', BASE + '/blog/'] + [f"{BASE}/blog/{a['slug']}.html" for a in
 open(os.path.join(SITIO, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ''.join(f'  <url><loc>{u}</loc><lastmod>{FECHA_PUB}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(SITIO, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+
+# Artículos iniciales para el panel del hosting (se cargan al instalar)
+CLAVES = {'como-preparar-pasteles-congelados-crocantes': 'pasteles congelados', 'historia-kuky-manizales-desde-1973': 'pasteles en Manizales', 'cuantos-pasteles-pedir-para-una-reunion': 'refrigerios para reuniones'}
+os.makedirs(os.path.join(SITIO, 'privado'), exist_ok=True)
+open(os.path.join(SITIO, 'privado', 'articulos-iniciales.json'), 'w').write(json.dumps([
+    {'slug': a['slug'], 'titulo': a['titulo'], 'desc': a['desc'], 'cat': a['cat'], 'clave': CLAVES.get(a['slug']), 'portada': f"blog/img/{a['img']}.jpg",
+     'alt': a['alt'], 'cuerpo': a['cuerpo'].strip(), 'fecha': FECHA_PUB} for a in ART], ensure_ascii=False, indent=1))
 
 # Tarjetas para la portada (se insertan en index.html entre marcadores)
 home = ''.join(tarjeta(a, 'blog/', True) for a in ART)

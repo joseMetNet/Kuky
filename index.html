@@ -14,6 +14,8 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('wa.me') > -1) dataLayer.push({ event: 'clic_whatsapp', texto: (a.textContent || '').trim().slice(0, 60) });
     else if (h.indexOf('google.com/maps') > -1) dataLayer.push({ event: 'clic_mapa', texto: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('bibisoft.co') > -1) dataLayer.push({ event: 'clic_tienda', texto: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('blog/') > -1) dataLayer.push({ event: 'clic_blog', texto: (a.textContent || '').trim().slice(0, 60) });
   });
 </script>
 
@@ -662,6 +664,7 @@ footer { background: var(--cafe); color: #fff; }
       </figure>
     </div>
     <form class="res-form" id="res-form" novalidate>
+      <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="campo">
         <span class="lbl" id="l-sede">¿En qué sede estuviste?</span>
         <div class="sede-sel" role="radiogroup" aria-labelledby="l-sede">
@@ -906,10 +909,12 @@ footer { background: var(--cafe); color: #fff; }
   render();
 })();
 
-  /* ===== Reseñas: se envían por WhatsApp ===== */
+  /* ===== Reseñas: en el hosting se guardan en el panel y llegan por correo; si no hay servidor (Vercel), se envían por WhatsApp ===== */
   (function () {
     var $ = function (id) { return document.getElementById(id); }, WA = 'https://wa.me/573147867851?text=';
     var f = $('res-form'); if (!f) return;
+    var API = !!document.querySelector('meta[name="kuky-api"]');
+    if (API) { var nota = f.querySelector('.res-nota'); if (nota) nota.textContent = 'Tu opinión llega directo al equipo de Kuky.'; }
     var st = { sede: 'Kuky de la 23', est: 0, nps: null };
     var TXT = ['Toca las estrellas', 'Muy mala', 'Mala', 'Regular', 'Buena', '¡Excelente!'];
     var G = { 'Kuky de la 23': 'https://www.google.com/maps/search/?api=1&query=Kuky+Carrera+23+28-39+Manizales', 'Kuky del Pasaje': 'https://www.google.com/maps/search/?api=1&query=Kuky+Calle+20A+21-15+Manizales' };
@@ -941,12 +946,27 @@ footer { background: var(--cafe); color: #fff; }
         (msg ? 'Comentario: ' + msg + '\n' : '') +
         (nom ? 'Nombre: ' + nom + '\n' : '') +
         'Autorizo el tratamiento de mis datos.';
+      var btn = f.querySelector('button[type=submit]');
+      function gracias(porWa) {
+        var g = $('gracias-google'), pre = porWa ? 'Envía el mensaje que se abrió en WhatsApp.' : '¡Gracias! Tu opinión ya le llegó al equipo de Kuky.';
+        if (st.est >= 4 && G[st.sede]) { g.href = G[st.sede]; g.hidden = false; $('gracias-txt').textContent = pre + ' Y si quieres ayudarnos todavía más, déjanos tus estrellas en Google.'; }
+        else { g.hidden = true; $('gracias-txt').textContent = pre + (porWa ? ' Lo leemos y, si dejaste tu nombre, te respondemos.' : ' La leemos con cariño para seguir mejorando.'); }
+        (window.dataLayer = window.dataLayer || []).push({ event: 'envio_resena', sede: st.sede, estrellas: st.est, recomendacion: st.nps });
+        f.hidden = true; $('res-gracias').hidden = false;
+      }
+      if (API) {
+        btn.disabled = true;
+        fetch('/api/resena.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sede: st.sede, estrellas: st.est, nps: st.nps, comentario: msg, nombre: nom, web: (f.querySelector('[name=web]') || {}).value || '' }) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); }); })
+          .then(function () { btn.disabled = false; gracias(false); })
+          .catch(function () {
+            btn.disabled = false;
+            err.innerHTML = 'No pudimos enviarla en este momento. <a href="' + WA + encodeURIComponent(t) + '" target="_blank" rel="noopener">Envíala por WhatsApp</a>.';
+          });
+        return;
+      }
       window.open(WA + encodeURIComponent(t), '_blank', 'noopener');
-      var g = $('gracias-google');
-      if (st.est >= 4 && G[st.sede]) { g.href = G[st.sede]; g.hidden = false; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Y si quieres ayudarnos todavía más, déjanos tus estrellas en Google.'; }
-      else { g.hidden = true; $('gracias-txt').textContent = 'Envía el mensaje que se abrió en WhatsApp. Lo leemos y, si dejaste tu nombre, te respondemos.'; }
-      (window.dataLayer = window.dataLayer || []).push({ event: 'envio_resena', sede: st.sede, estrellas: st.est, recomendacion: st.nps });
-      f.hidden = true; $('res-gracias').hidden = false;
+      gracias(true);
     });
     $('res-otra').addEventListener('click', function () {
       f.reset(); st.est = 0; st.nps = null; pinta(0); $('est-txt').textContent = TXT[0];
