@@ -32,7 +32,7 @@ return [
     // Google Analytics 4 y Search Console (pasos 7 y 8 de la guía). La página ya mide con la etiqueta G-1LQ9440MGT.
     'ga4' => [
         'medicion' => 'G-1LQ9440MGT',
-        'property_id' => '',          // ID NUMÉRICO de la propiedad (Administrar → Detalles de la propiedad)
+        'property_id' => '572000825',          // ID NUMÉRICO de la propiedad (Administrar → Detalles de la propiedad)
         'credenciales' => '/home/SU_USUARIO/ga4-kuky.json',   // llave JSON de la cuenta de servicio
         'search_console' => 'sc-domain:somoskuky.com',
     ],
