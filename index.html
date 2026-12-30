@@ -305,11 +305,10 @@ section { scroll-margin-top: 120px; }
 .post .leer span:last-child { color: var(--naranja); }
 
 /* ===== Reseñas ===== */
+[hidden] { display: none !important; }
 .resenas { background: var(--crema); padding: 64px 0; }
-.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
 @media (max-width: 900px) { .res-grid { grid-template-columns: 1fr; gap: 26px; } .resenas { padding: 52px 0; } }
-.res-intro { position: sticky; top: 150px; }
-@media (max-width: 900px) { .res-intro { position: static; } }
 .resenas h2 { font-size: clamp(30px, 4vw, 46px); }
 .resenas .script { font-size: 30px; }
 .res-intro p { font-size: 17px; line-height: 1.6; margin: 14px 0 0; max-width: 480px; }
