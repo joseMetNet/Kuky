@@ -29,6 +29,9 @@
 <meta property="og:url" content="https://somoskuky.com/">
 <meta property="og:image" content="https://somoskuky.com/blog/img/pasteles-para-compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bambi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -38,7 +41,7 @@
 @font-face { font-family: 'Montserrat'; font-weight: 400; src: url('assets/fonts/montserrat-latin-400-normal.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Montserrat'; font-weight: 700; src: url('assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Bambi'; src: url('assets/fonts/BambiHandwritten.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Bambi'; src: url('assets/fonts/bambi.woff2') format('woff2'), url('assets/fonts/BambiHandwritten.ttf') format('truetype'); font-display: swap; }
 
 /* Colores del Sistema Visual Kuky V1.1 */
 :root {
@@ -83,18 +86,18 @@ section { scroll-margin-top: 120px; }
 
 /* ===== Hero: Momentos Kuky ===== */
 .momentos { position: relative; padding: 168px 0 56px; transition: background .5s ease, color .5s ease; overflow: hidden; }
-.momentos::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: url('assets/img/manizales.png') center bottom / auto 150px repeat-x; opacity: .12; pointer-events: none; }
+.momentos::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: url('assets/img/manizales.webp') center bottom / auto 150px repeat-x; opacity: .12; pointer-events: none; }
 .momentos.oscuro::after { filter: invert(1); opacity: .14; }
 .mom-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 36px; align-items: center; }
 @media (max-width: 900px) { .mom-grid { grid-template-columns: 1fr; gap: 24px; } .momentos { padding-top: 150px; } }
 .saludo { display: flex; flex-direction: column; gap: 12px; }
-.saludo .script { font-size: 34px; line-height: 1; }
+.saludo .script { font-size: 34px; line-height: 1; min-height: 34px; }
 .script .inv { display: inline-block; font-style: normal; transform: rotate(180deg); margin-right: 2px; }
 .saludo h1 { font-size: clamp(38px, 5.2vw, 66px); }
 .saludo p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 480px; }
 .reloj { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: var(--card, #fff); color: var(--cafe); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; }
 .reloj b { font-weight: 800; }
-.tabs-mom { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tabs-mom { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 96px; }
 .tab-mom { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font: 700 14px 'Montserrat', sans-serif; cursor: pointer; opacity: .9; }
 .tab-mom[aria-pressed="true"] { background: var(--cafe); color: #fff; border-color: var(--cafe); opacity: 1; box-shadow: 0 6px 14px rgba(62,42,20,.18); }
 .tab-mom small { font-weight: 300; margin-left: 4px; }
@@ -422,7 +425,7 @@ footer { background: var(--cafe); color: #fff; }
 
 <header class="cabecera">
   <nav class="nav" aria-label="Principal">
-    <a class="logo" href="#inicio" aria-label="Kuky, inicio"><img src="assets/img/logo-simbolo.svg" alt="Kuky, deliciosa tradición desde 1973"></a>
+    <a class="logo" href="#inicio" aria-label="Kuky, inicio"><img src="assets/img/logo-simbolo.webp" alt="Kuky, deliciosa tradición desde 1973" width="70" height="50"></a>
     <ul>
       <li><a href="#inicio">Momentos</a></li>
       <li><a href="#caja">Arma tu caja</a></li>
@@ -480,7 +483,7 @@ footer { background: var(--cafe); color: #fff; }
     </div>
     <div class="caja-vista">
       <div class="caja">
-        <div class="tapa"><span><img src="assets/img/logo.png" alt=""><em>deliciosa tradición</em></span></div>
+        <div class="tapa"><span><img src="assets/img/logo.webp" alt="" width="23" height="30"><em>deliciosa tradición</em></span></div>
         <div class="huecos" id="huecos"></div>
         <span class="mas-badge" id="mas-badge" hidden></span>
       </div>
@@ -495,7 +498,7 @@ footer { background: var(--cafe); color: #fff; }
 <!-- ===== 6. Del congelador a tu mesa (video con scroll) ===== -->
 <div class="historia" id="congelados">
   <div class="escena">
-    <video class="hv-video" id="hv-video" src="assets/video/horno.mp4" poster="assets/video/horno-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hv-video" id="hv-video" data-src="assets/video/horno.mp4" poster="assets/video/horno-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
     <div class="hv-velo" id="hv-velo"></div>
     <div class="textos" aria-live="polite">
       <div class="texto activo" data-paso="0"><span class="etq">Congelados Kuky</span><h2>Del congelador<br>a tu mesa</h2><p>Desliza y mira cómo un pastel congelado se vuelve el de siempre.</p></div>
@@ -538,7 +541,7 @@ footer { background: var(--cafe); color: #fff; }
       </div>
     </div>
     <div class="pin-media">
-      <video class="pin-video" src="assets/video/pinchos.mp4" poster="assets/video/pinchos-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pinchos Kuky dorados bañados en salsa rosada"></video>
+      <video class="pin-video" data-src="assets/video/pinchos.mp4" poster="assets/video/pinchos-poster.webp" muted loop playsinline preload="none" data-auto aria-label="Pinchos Kuky dorados bañados en salsa rosada"></video>
     </div>
   </div>
 </section>
@@ -546,7 +549,7 @@ footer { background: var(--cafe); color: #fff; }
 <!-- ===== 7b. Salsita rosada (video) ===== -->
 <section class="salsita" aria-label="Pasteles Kuky crocantes">
   <div class="wrap sal-grid">
-    <video class="sal-video" src="assets/video/pasteles.mp4" poster="assets/video/pasteles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pasteles Kuky recién horneados, dorados y humeantes"></video>
+    <video class="sal-video" data-src="assets/video/pasteles.mp4" poster="assets/video/pasteles-poster.webp" muted loop playsinline preload="none" data-auto aria-label="Pasteles Kuky recién horneados, dorados y humeantes"></video>
     <div>
       <span class="etq">Pasteles Kuky</span>
       <h2>Crujientes por fuera, <em>irresistibles</em> por dentro</h2>
@@ -572,9 +575,9 @@ footer { background: var(--cafe); color: #fff; }
     </div>
     <div>
       <div class="album" id="album">
-        <figure class="f1"><img src="assets/img/kuky-1973-barra.jpg" alt="Clientes conversando en la barra del primer local de Kuky, en los años setenta" loading="lazy"></figure>
-        <figure class="f2"><img src="assets/img/kuky-1973-local.jpg" alt="Clientes de pie frente al mostrador del local de Kuky, en los años setenta" loading="lazy"></figure>
-        <figure class="f3"><img src="assets/img/kuky-1973-fogon.jpg" alt="Fritando pasteles detrás del mostrador mientras los clientes comen en la barra" loading="lazy"></figure>
+        <figure class="f1"><img src="assets/img/kuky-1973-barra.webp" width="900" height="703" decoding="async" alt="Clientes conversando en la barra del primer local de Kuky, en los años setenta" loading="lazy"></figure>
+        <figure class="f2"><img src="assets/img/kuky-1973-local.webp" width="677" height="900" decoding="async" alt="Clientes de pie frente al mostrador del local de Kuky, en los años setenta" loading="lazy"></figure>
+        <figure class="f3"><img src="assets/img/kuky-1973-fogon.webp" width="900" height="697" decoding="async" alt="Fritando pasteles detrás del mostrador mientras los clientes comen en la barra" loading="lazy"></figure>
       </div>
       <p class="album-nota">Fotos de nuestro álbum familiar · toca una para verla al frente</p>
     </div>
@@ -651,7 +654,7 @@ footer { background: var(--cafe); color: #fff; }
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales" target="_blank" rel="noopener">Kuky del Pasaje →</a>
       </div>
       <figure class="res-foto">
-        <img src="assets/img/bodegon.jpg" alt="Pasteles, albóndigas y pinchos Kuky servidos para compartir" loading="lazy" width="1600" height="1067">
+        <img src="assets/img/bodegon.webp" alt="Pasteles, albóndigas y pinchos Kuky servidos para compartir" loading="lazy" decoding="async" width="1200" height="800">
         <figcaption><b>Desde 1973</b><span>en Manizales</span></figcaption>
       </figure>
     </div>
@@ -699,16 +702,16 @@ footer { background: var(--cafe); color: #fff; }
 
 <footer>
   <div class="pie">
-    <img src="assets/img/logo-simbolo.svg" alt="Kuky">
+    <img src="assets/img/logo-simbolo.webp" alt="Kuky" width="101" height="72" loading="lazy">
     <div class="col"><b>Kuky de la 23</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Carrera+23+28-39+Manizales">Carrera 23 # 28-39, Manizales</a></div>
     <div class="col"><b>Kuky del Pasaje</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuky+Calle+20A+21-15+Manizales">Calle 20A # 21-15, Manizales</a></div>
     <div class="col"><b>Contacto</b><a href="https://wa.me/573147867851">WhatsApp 314 786 7851</a><a href="mailto:info@somoskuky.com">info@somoskuky.com</a><a href="https://www.instagram.com/somoskuky/">Instagram @somoskuky</a></div>
     <div class="col legal"><span class="firma">Somos Kuky</span><span>Política de tratamiento de datos</span></div>
-    <div class="col invima-pie"><img src="assets/img/invima.png" alt="Sello INVIMA"><div><b>Registro sanitario INVIMA</b><span>Pasteles con pollo · RSA-8020-2026</span><span>Albóndiga de res · RSA-8018-2026</span></div></div>
+    <div class="col invima-pie"><img src="assets/img/invima.webp" alt="Sello INVIMA" width="76" height="76" loading="lazy"><div><b>Registro sanitario INVIMA</b><span>Pasteles con pollo · RSA-8020-2026</span><span>Albóndiga de res · RSA-8018-2026</span></div></div>
   </div>
 </footer>
 
-<a class="wa-flotante" href="https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20solicitar%20algo." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<a class="wa-flotante" href="https://wa.me/573147867851?text=Hola%20Kuky%2C%20vengo%20desde%20la%20web%20y%20quiero%20solicitar%20algo." target="_blank" rel="noopener" aria-label="¿Te ayudamos? Escríbenos por WhatsApp">
   <span class="burbuja">¿Te ayudamos? Escríbenos</span>
   <span class="circulo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.6 1.9 6.6L3 29l7-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
 </a>
@@ -727,6 +730,14 @@ footer { background: var(--cafe); color: #fff; }
 </div>
 
 <script>
+/* Videos: se descargan solo cuando están cerca de la pantalla */
+(function () {
+  var vs = document.querySelectorAll('video[data-src]');
+  function carga(v) { if (v.src) return; v.src = v.getAttribute('data-src'); v.preload = 'auto'; if (v.hasAttribute('data-auto')) { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  if (!('IntersectionObserver' in window)) { vs.forEach(carga); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { carga(e.target); io.unobserve(e.target); } }); }, { rootMargin: '600px 0px' });
+  vs.forEach(function (v) { io.observe(v); });
+})();
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toLocaleString('es-CO'); };
@@ -792,7 +803,7 @@ footer { background: var(--cafe); color: #fff; }
     document.documentElement.style.setProperty('--card', m.bg === '#FFFFFF' ? '#FFF8DF' : '#FFFFFF');
     var total = m.total || m.items.reduce(function (s, it) { return s + (typeof it[1] === 'number' ? it[1] : 0); }, 0);
     var lis = m.items.map(function (it) { return '<li><span>' + it[0] + '</span><b>' + (typeof it[1] === 'number' ? money(it[1]) : (it[1] || 'combo')) + '</b></li>'; }).join('');
-    var fotos = m.img.map(function (k) { return '<img src="assets/img/' + k + '.jpg" alt="">'; }).join('');
+    var fotos = m.img.map(function (k, i) { return '<img src="assets/img/' + k + (i ? '-s' : '') + '.webp" alt="" width="' + (i ? 240 : 640) + '" height="' + (i ? 240 : 640) + '"' + (i ? ' decoding="async"' : ' fetchpriority="high"') + '>'; }).join('');
     var msg = encodeURIComponent('Hola Kuky, quiero pedir ' + m.titulo + ' (' + money(total) + ').');
     $('tarjeta-mom').innerHTML = '<article class="tarjeta" aria-live="polite"><div class="fotos-mom">' + fotos + '</div><div>' +
       '<span class="etq">' + m.kicker + ' · ' + m.cuando + '</span><h2>' + m.titulo + '</h2><ul class="items">' + lis + '</ul>' +
@@ -816,7 +827,7 @@ footer { background: var(--cafe); color: #fff; }
   var K = ['pastel', 'albondiga', 'tamal'];
   var q = { pastel: 6, albondiga: 4, tamal: 2 };
   $('filas').innerHTML = K.map(function (k) {
-    return '<div class="fila"><img src="assets/img/' + P[k].img + '.jpg" alt=""><span class="nom"><b>' + P[k].n + '</b><span>' + money(P[k].p) + ' c/u</span>' + (P[k].reg ? '<small class="reg">Reg. San. INVIMA ' + P[k].reg + '</small>' : '') + '</span>' +
+    return '<div class="fila"><img src="assets/img/' + P[k].img + '-s.webp" alt="" width="240" height="240" loading="lazy"><span class="nom"><b>' + P[k].n + '</b><span>' + money(P[k].p) + ' c/u</span>' + (P[k].reg ? '<small class="reg">Reg. San. INVIMA ' + P[k].reg + '</small>' : '') + '</span>' +
       '<span class="ctrl"><button type="button" class="menos" data-k="' + k + '" data-d="-1" aria-label="Quitar ' + P[k].n + '">−</button><output id="q-' + k + '">0</output>' +
       '<button type="button" class="mas" data-k="' + k + '" data-d="1" aria-label="Agregar ' + P[k].n + '">+</button></span></div>';
   }).join('');
@@ -827,7 +838,7 @@ footer { background: var(--cafe); color: #fff; }
   function pintarCaja() {
     var n = 0, total = 0, partes = [], fotos = [];
     K.forEach(function (k) { $('q-' + k).textContent = q[k]; n += q[k]; total += q[k] * P[k].p; if (q[k]) partes.push(q[k] + ' ' + P[k].c); for (var i = 0; i < q[k]; i++) fotos.push(P[k].img); });
-    var h = ''; for (var i = 0; i < 12; i++) h += '<div class="hueco">' + (fotos[i] ? '<img src="assets/img/' + fotos[i] + '.jpg" alt="">' : '') + '</div>';
+    var h = ''; for (var i = 0; i < 12; i++) h += '<div class="hueco">' + (fotos[i] ? '<img src="assets/img/' + fotos[i] + '-s.webp" alt="" width="240" height="240" loading="lazy">' : '') + '</div>';
     $('huecos').innerHTML = h;
     $('mas-badge').hidden = n <= 12; $('mas-badge').textContent = '+' + (n - 12) + ' más';
     $('resumen-txt').textContent = partes.length ? partes.join(' + ') : 'Tu caja está vacía';
@@ -853,10 +864,10 @@ footer { background: var(--cafe); color: #fff; }
   var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
   var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   $('hv-prods').innerHTML = Object.keys(P).map(function (k) {
-    return '<div class="hv-prod"><img src="assets/img/' + P[k].img + '.jpg" alt=""><b>' + P[k].n.replace(' congelado', '').replace(' congelada', '') + '</b><span class="precio">' + money(P[k].p) + ' c/u</span><small>' + (P[k].reg ? 'Reg. San. INVIMA ' + P[k].reg : '') + '</small></div>';
+    return '<div class="hv-prod"><img src="assets/img/' + P[k].img + '.webp" alt="" width="640" height="640" loading="lazy"><b>' + P[k].n.replace(' congelado', '').replace(' congelada', '') + '</b><span class="precio">' + money(P[k].p) + ' c/u</span><small>' + (P[k].reg ? 'Reg. San. INVIMA ' + P[k].reg : '') + '</small></div>';
   }).join('');
   var prods = [].slice.call(document.querySelectorAll('.hv-prod'));
-  if (reduce) hv.poster = 'assets/video/horno-final.jpg';
+  if (reduce) hv.poster = 'assets/video/horno-final.webp';
   var listo = false, meta = function () { listo = true; pedir(); };
   hv.addEventListener('loadedmetadata', meta); if (hv.readyState >= 1) listo = true;
   // iOS necesita un primer play para permitir avanzar el video a mano
