@@ -244,7 +244,7 @@ section { scroll-margin-top: 120px; }
 .puntos i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.35); transition: .3s; }
 .puntos i.on { background: var(--naranja); transform: scale(1.35); }
 @media (max-width: 760px) {
-  .hv-prods { grid-template-columns: 1fr; width: min(340px, 86vw); top: 56%; bottom: auto; transform: translate(-50%, -50%); gap: 8px; }
+  .hv-prods { grid-template-columns: 1fr; width: min(340px, 86vw); top: 53%; bottom: auto; transform: translate(-50%, -50%); gap: 8px; }
   .hv-prod { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 4px 12px; text-align: left; padding: 10px; border-radius: 18px; }
   .hv-prod img { grid-row: span 3; height: auto; aspect-ratio: 1/1; border-radius: 12px; }
   .hv-prod b { margin-top: 0; font-size: 15px; }
@@ -254,6 +254,12 @@ section { scroll-margin-top: 120px; }
   .hv-video { inset: auto 0; top: 36%; height: 40%; }
   .hv-velo { background: linear-gradient(180deg, #1E140A 0%, #1E140A 34%, rgba(30,20,10,0) 42%, rgba(30,20,10,0) 70%, #1E140A 78%, #1E140A 100%); }
 }
+@media (max-width: 760px) and (max-height: 700px) {
+  .hv-prods { top: 57%; gap: 6px; }
+  .hv-prod { grid-template-columns: 62px 1fr; padding: 8px; }
+  .hv-prod .precio { font-size: 17px; }
+}
+
 
 /* ===== Preparación ===== */
 .prep { background: var(--cafe); color: #fff; padding: 70px 0; }
@@ -878,6 +884,15 @@ footer { background: var(--cafe); color: #fff; }
 
   // ---------- Del congelador a tu mesa (video que avanza con el scroll) ----------
   var historia = document.querySelector('.historia'), hv = $('hv-video'), velo = $('hv-velo'), hvBtn = $('hv-btn');
+  /* en celular el botón va siempre debajo de las tarjetas de congelados, sin taparlas */
+  function ubicarBtn() {
+    var pr = $('hv-prods'), es = hvBtn.parentElement;
+    if (window.innerWidth > 760 || !pr) { hvBtn.style.top = ''; hvBtn.style.bottom = ''; return; }
+    var abajo = pr.getBoundingClientRect().bottom - es.getBoundingClientRect().top;
+    var tope = es.clientHeight - hvBtn.offsetHeight - 16;
+    hvBtn.style.bottom = 'auto'; hvBtn.style.top = Math.min(abajo + 20, tope) + 'px';
+  }
+  window.addEventListener('resize', ubicarBtn);
   var textos = [].slice.call(document.querySelectorAll('.texto')), puntos = [].slice.call(document.querySelectorAll('.puntos i'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('#album figure').forEach(function (f) { f.addEventListener('click', function () { document.querySelectorAll('#album figure').forEach(function (o) { o.classList.remove('arriba'); }); f.classList.add('arriba'); }); });
@@ -908,6 +923,7 @@ footer { background: var(--cafe); color: #fff; }
     hv.style.filter = 'blur(' + (s3 * 6).toFixed(1) + 'px) brightness(' + (1 - s3 * .45).toFixed(2) + ')';
     velo.style.opacity = (1 - s3 * .3).toFixed(2);
     prods.forEach(function (el, i) { var k = ease(seg(p, .70 + i * .05, .82 + i * .05)); el.style.opacity = k; el.style.transform = 'translateY(' + ((1 - k) * 40).toFixed(2) + 'vh)'; });
+    if (p > .86 && !hvBtn.classList.contains('visible')) ubicarBtn();
     hvBtn.classList.toggle('visible', p > .86);
     var paso = p < .08 ? 0 : p < .36 ? 1 : p < .68 ? 2 : 3;
     textos.forEach(function (el) { el.classList.toggle('activo', +el.dataset.paso === paso); });
